@@ -350,6 +350,22 @@
   #etlDone li b { font: 700 12px ui-monospace, "SF Mono", Consolas, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
   #etlDone p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
   #etlDone p strong { color: var(--text); font-weight: 600; }
+  #etlDone .x { position: relative; width: 34px; height: 34px; display: grid; place-items: center; padding: 0; }
+  #etlDone .x svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+  #etlDone .x .trk { fill: none; stroke: color-mix(in srgb, var(--text) 12%, transparent); stroke-width: 2.5; }
+  #etlDone .x .cd { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 81.7; stroke-dashoffset: 0; }
+  #etlDone.timing .x .cd { animation: etlCountdown 10s linear forwards; }
+  #etlDone.timing:hover .x .cd, #etlDone.timing:focus-within .x .cd { animation-play-state: paused; }
+  @keyframes etlCountdown { to { stroke-dashoffset: 81.7; } }
+  #etlDone .x span { position: relative; font-size: 18px; line-height: 1; }
+  #etlChip { position: fixed; left: 14px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 55; padding: 8px 14px; border-radius: 980px; cursor: pointer;
+    font: 600 12.5px Inter, -apple-system, sans-serif; color: var(--text); background: var(--card); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+    box-shadow: var(--shadow); opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .35s, transform .35s; }
+  #etlChip.show { opacity: 1; transform: none; pointer-events: auto; }
+  footer { padding-bottom: 96px !important; }
+  #etlChip:hover { border-color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { #etlDone.timing .x .cd { animation-duration: 10s; } }
+
 
   /* ---- Extras ---- */
   .live { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; padding: 8px 16px; border-radius: 980px; font-size: 14px; color: var(--muted);
@@ -876,7 +892,7 @@
 
 </main>
 <div id="etlDone" role="dialog" aria-live="polite" aria-label="ETL run complete: about me">
-  <div class="hd"><span class="ok">✓</span>ETL run complete: about me<button type="button" class="x" id="etlClose" aria-label="Close">×</button></div>
+  <div class="hd"><span class="ok">✓</span>ETL run complete: about me<button type="button" class="x" id="etlClose" aria-label="Close"><svg viewBox="0 0 32 32" aria-hidden="true"><circle class="trk" cx="16" cy="16" r="13"/><circle class="cd" id="etlRing" cx="16" cy="16" r="13"/></svg><span>×</span></button></div>
   <ol>
     <li><b>Extract</b><span id="etlRead">chapters read</span></li>
     <li><b>Transform</b><span>story → context</span></li>
@@ -884,9 +900,10 @@
   </ol>
   <p><strong id="etlTime">Runtime 00:00.</strong> Turns out life is an ETL flow too: we extract experience, transform it into judgment, and load it into what we do next.</p>
 </div>
+<button type="button" id="etlChip" aria-label="Show the ETL run about me again">✓ ETL run: about me</button>
 <div id="toast" role="status" aria-live="polite"></div>
 <footer>
-  <div class="wrap">© <span id="y">2026</span> Ionuț Raveica · Romania · Open to remote B2B work across the EU<div class="egg-hint">There's an easter egg. Three, actually. Tip: ask for a coffee, and pet the cat.</div></div>
+  <div class="wrap">© <span id="y">2026</span> Ionuț Raveica · Romania · Open to remote B2B work across the EU<div class="egg-hint">There's an easter egg. Three, actually. Tip: ask for a coffee and pet the cat while you read more about me.</div></div>
 </footer>
 
 <script>
@@ -1127,11 +1144,16 @@ window.__onScroll = [];
       const sec = Math.round((Date.now() - t0) / 1000);
       document.getElementById('etlRead').textContent = n + ' of ' + els.length + ' chapters about me';
       document.getElementById('etlTime').textContent = 'Runtime ' + String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0') + '.';
-      setTimeout(() => box.classList.add('show'), 600);
+      setTimeout(() => open(true), 600);
     }
     window.__onScroll.push(check);
-    document.getElementById('etlClose').addEventListener('click', () => box.classList.remove('show'));
-    addEventListener('keydown', e => { if (e.key === 'Escape') box.classList.remove('show'); });
+    const chip = document.getElementById('etlChip'), ring = document.getElementById('etlRing');
+    function open(timed) { chip.classList.remove('show'); box.classList.remove('timing'); void box.offsetWidth; box.classList.add('show'); if (timed) box.classList.add('timing'); }
+    function close() { if (!box.classList.contains('show')) return; box.classList.remove('show', 'timing'); chip.classList.add('show'); }
+    ring.addEventListener('animationend', close);
+    document.getElementById('etlClose').addEventListener('click', close);
+    chip.addEventListener('click', () => open(true));
+    addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   })();
 
   // ---- Extras ----
