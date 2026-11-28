@@ -262,6 +262,22 @@
     .heart { display: none; }
   }
 
+
+  /* Receipts: readable on phones */
+  .term .ln { display: grid; grid-template-columns: 120px 1fr; gap: 10px; white-space: normal; }
+  .term .ln.cmd { display: block; }
+  .term .nm { color: #d8dde3; }
+  @media (max-width: 640px) {
+    .receipt { padding: 24px 20px; gap: 6px; }
+    .receipt .big { font-size: 34px; }
+    .term { font-size: 12px; padding: 12px 12px; }
+    .term .ln { grid-template-columns: 1fr; gap: 0; margin-bottom: 4px; }
+    .term .ln .nm { color: #9aa1a9; }
+    .lane { grid-template-columns: 1fr; gap: 2px; }
+    .lane svg { max-width: none; height: 56px; }
+    .side { align-items: flex-start; }
+  }
+
   /* ---- Extras ---- */
   .live { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; padding: 8px 16px; border-radius: 980px; font-size: 14px; color: var(--muted);
     border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); background: color-mix(in srgb, var(--card) 60%, transparent); backdrop-filter: blur(8px); }
@@ -535,11 +551,11 @@
           <h3>Automated the morning pipeline check</h3>
           <p>One command now replaces the manual check of production pipelines: status, ETA, delays against the usual runtime and failure triage. Mornings start with answers instead of detective work.</p>
           <div class="term" id="term">
-            <div class="ln"><span class="dim">$</span> status --morning</div>
-            <div class="ln">finance_daily     <span class="ok">✓ on time</span></div>
-            <div class="ln">hr_snapshot       <span class="ok">✓ on time</span></div>
-            <div class="ln">sales_load        <span class="warn">⚠ running, +18 min vs usual · ETA 07:40</span></div>
-            <div class="ln">crm_sync          <span class="bad">✗ failed → likely cause: source timeout</span></div>
+            <div class="ln cmd"><span class="dim">$</span> status --morning</div>
+            <div class="ln"><span class="nm">finance_daily</span><span class="ok">✓ on time</span></div>
+            <div class="ln"><span class="nm">hr_snapshot</span><span class="ok">✓ on time</span></div>
+            <div class="ln"><span class="nm">sales_load</span><span class="warn">⚠ running, +18 min vs usual · ETA 07:40</span></div>
+            <div class="ln"><span class="nm">crm_sync</span><span class="bad">✗ failed → likely cause: source timeout</span></div>
           </div>
           <p class="term-cap">Example output. Names changed to protect the innocent pipelines.</p>
         </div>
