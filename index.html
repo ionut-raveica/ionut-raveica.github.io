@@ -165,7 +165,7 @@
   .legend { display: flex; gap: 18px; font-size: 14px; color: var(--muted); }
   .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
   .cmp { margin-top: 30px; display: grid; gap: 22px; }
-  .cmp .row { display: grid; grid-template-columns: 90px 1fr 90px; align-items: center; gap: 16px; }
+  .cmp .row { display: grid; grid-template-columns: 90px 1fr 110px; align-items: center; gap: 16px; }
   .cmp .rl { font-size: 15px; color: var(--muted); font-weight: 600; }
   .cmp .rv { font-size: 22px; font-weight: 800; letter-spacing: -.02em; text-align: right; color: var(--muted); }
   .cmp .rv.strong { color: var(--accent); }
@@ -175,7 +175,7 @@
   .fillbar.fast { background: var(--accent); min-width: 0; transition-delay: .5s; }
   .cmp.in .fillbar { width: var(--w); }
   .cmp.in .fillbar.fast { min-width: 14px; }
-  @media (max-width: 520px) { .cmp .row { grid-template-columns: 70px 1fr 70px; gap: 10px; } .cmp .rv { font-size: 18px; } }
+  @media (max-width: 520px) { .cmp .row { grid-template-columns: 62px 1fr 86px; gap: 10px; } .cmp .rv { font-size: 18px; } }
   .chart-note { margin-top: 12px; font-size: 14px; color: var(--muted); }
 
   /* ---- Sketch layer, coffee, cat ---- */
@@ -558,10 +558,10 @@
         <div class="legend"><span><i style="background:var(--muted)"></i>Manual estimate</span><span><i style="background:var(--accent)"></i>With AI</span></div>
       </div>
       <div class="cmp" id="cmp">
-        <div class="row"><div class="rl">Manual</div><div class="track2"><div class="fillbar slow" style="--w:100%"></div></div><div class="rv">~160 h</div></div>
-        <div class="row"><div class="rl">With AI</div><div class="track2"><div class="fillbar fast" style="--w:5%"></div></div><div class="rv strong">6–8 h</div></div>
+        <div class="row"><div class="rl">Manual</div><div class="track2"><div class="fillbar slow" style="--w:100%"></div></div><div class="rv">~1 month</div></div>
+        <div class="row"><div class="rl">With AI</div><div class="track2"><div class="fillbar fast" style="--w:5%"></div></div><div class="rv strong">1 day</div></div>
       </div>
-      <p class="chart-note">Manual estimate: about a month of one engineer's time.</p>
+      <p class="chart-note">Manual: about 20 working days (~160 hours). With AI: one working day (6–8 hours).</p>
       <div class="speed"><b>~20×</b><span>faster. Same checks. Less tired engineer.</span></div>
     </div>
   </div>
