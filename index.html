@@ -167,7 +167,7 @@
 
   /* ---- Sketch layer, coffee, cat ---- */
   :root { --doodle: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22560%22%20height%3D%22560%22%20viewBox%3D%220%200%20560%20560%22%20fill%3D%22none%22%20stroke%3D%22%238a8a8f%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-opacity%3D%22.10%22%3E%20%3Cellipse%20cx%3D%2280%22%20cy%3D%2270%22%20rx%3D%2234%22%20ry%3D%2210%22/%3E%3Cpath%20d%3D%22M46%2070%20v48%20q34%2016%2068%200%20v-48%22/%3E%3Cpath%20d%3D%22M46%2094%20q34%2015%2068%200%22/%3E%20%3Cpath%20d%3D%22M160%2090%20q40%20-18%2082%20-2%20m-10%20-10%20l10%2010%20l-12%206%22/%3E%20%3Cpath%20d%3D%22M330%2050%20q-14%200%20-14%2016%20v14%20q0%208%20-9%2010%20q9%202%209%2010%20v14%20q0%2016%2014%2016%22/%3E%3Cpath%20d%3D%22M410%2050%20q14%200%2014%2016%20v14%20q0%208%209%2010%20q-9%202%20-9%2010%20v14%20q0%2016%20-14%2016%22/%3E%20%3Ctext%20x%3D%22338%22%20y%3D%22102%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20fill%3D%22%238a8a8f%22%20fill-opacity%3D%22.14%22%20stroke%3D%22none%22%3ESELECT%20%2A%3C/text%3E%20%3Cpath%20d%3D%22M470%20210%20v-40%20m18%2040%20v-62%20m18%2062%20v-28%20m18%2028%20v-50%20m-62%2052%20h74%22/%3E%20%3Cpath%20d%3D%22M60%20250%20l9%209%20l18%20-20%22/%3E%20%3Ccircle%20cx%3D%22250%22%20cy%3D%22250%22%20r%3D%2238%22%20stroke-opacity%3D%22.08%22%20stroke-width%3D%225%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22246%22%20r%3D%2233%22%20stroke-opacity%3D%22.06%22%20stroke-width%3D%222%22/%3E%20%3Cpath%20d%3D%22M150%20360%20q20%20-26%2040%200%20t40%200%20t40%200%22/%3E%20%3Crect%20x%3D%22360%22%20y%3D%22320%22%20width%3D%2278%22%20height%3D%2244%22%20rx%3D%228%22/%3E%3Cpath%20d%3D%22M372%20336%20h40%20m-40%2012%20h28%22/%3E%20%3Cpath%20d%3D%22M470%20420%20q24%20-8%2034%2010%20q20%200%2018%2020%20q-2%2016%20-22%2014%20h-52%20q-18%200%20-16%20-18%20q2%20-14%2018%20-14%20q6%20-14%2020%20-12%22/%3E%20%3Cpath%20d%3D%22M70%20450%20h52%20m-52%200%20l10%20-8%20m-10%208%20l10%208%22/%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%22450%22%20r%3D%226%22/%3E%3Cpath%20d%3D%22M146%20450%20h44%22/%3E%3Ccircle%20cx%3D%22196%22%20cy%3D%22450%22%20r%3D%226%22/%3E%20%3Ctext%20x%3D%22250%22%20y%3D%22470%22%20font-family%3D%22monospace%22%20font-size%3D%2214%22%20fill%3D%22%238a8a8f%22%20fill-opacity%3D%22.13%22%20stroke%3D%22none%22%3EJOIN%20ON%20id%3C/text%3E%20%3Cpath%20d%3D%22M300%20150%20l14%2014%20m0%20-14%20l-14%2014%22/%3E%20%3Cpath%20d%3D%22M30%20170%20q30%2010%2060%200%22%20stroke-dasharray%3D%223%206%22/%3E%20%3Cpath%20d%3D%22M420%20520%20q10%20-20%2030%20-6%20q14%20-18%2030%202%22/%3E%20%3C/svg%3E"); }
-  section:not(.quote):not(.hscroll), .hero { background-image: var(--doodle); background-size: 560px 560px; background-attachment: local; }
+  section:not(.quote):not(.night), .hero { background-image: var(--doodle); background-size: 560px 560px; background-attachment: local; }
   .hero { background-blend-mode: normal; }
 
   .mug { width: 22px; height: 22px; color: var(--accent); flex: none; overflow: visible; }
@@ -284,27 +284,37 @@
     .ws .dots { display: none; }
   }
 
-  /* Horizontal scroll */
-  .hscroll { height: 260vh; padding: 0; background: var(--bg-alt); }
-  .hscroll .sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
-  .hscroll .intro { padding-bottom: 36px; width: 100%; }
-  .track { display: flex; gap: 24px; padding: 0 max(24px, calc((100vw - 1040px) / 2 + 24px)); will-change: transform; }
-  .panel { flex: 0 0 min(78vw, 420px); min-height: 360px; border-radius: 28px; padding: 36px 32px; background: var(--card); box-shadow: var(--shadow);
-    display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
-  .panel .n { font-size: 90px; font-weight: 800; letter-spacing: -.05em; line-height: 1; color: color-mix(in srgb, var(--accent) 22%, transparent); }
-  .panel h3 { font-size: 28px; font-weight: 700; letter-spacing: -.025em; }
-  .panel p { color: var(--muted); margin-top: 10px; font-size: 16px; }
-  .panel.dark { background: var(--text); color: var(--bg); }
-  .panel.dark p { color: color-mix(in srgb, var(--bg) 70%, transparent); }
-  .panel.dark .n { color: color-mix(in srgb, var(--accent-soft) 50%, transparent); }
-  .hbar { height: 3px; background: var(--line); border-radius: 3px; margin: 34px auto 0; width: min(1040px, calc(100% - 48px)); overflow: hidden; }
-  .hbar span { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
-  @media (max-width: 760px), (prefers-reduced-motion: reduce) {
-    .hscroll { height: auto; padding: 100px 0; }
-    .hscroll .sticky { position: static; height: auto; }
-    .track { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; transform: none !important; }
-    .panel { scroll-snap-align: center; }
-    .hbar { display: none; }
+  /* When something breaks: one night, scroll-scrubbed */
+  .night { height: 380vh; position: relative; padding: 0; color: #f5f5f7;
+    --sky-top: #05070d; --sky-bot: #0b1222; }
+  .night .stick { position: sticky; top: 0; height: 100vh; overflow: hidden;
+    background: linear-gradient(to bottom, var(--sky-top), var(--sky-bot)); }
+  .night .stars { position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(1.2px 1.2px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 28% 32%, #fff, transparent), radial-gradient(1.4px 1.4px at 44% 12%, #fff, transparent),
+      radial-gradient(1px 1px at 63% 26%, #fff, transparent), radial-gradient(1.2px 1.2px at 78% 14%, #fff, transparent), radial-gradient(1px 1px at 88% 36%, #fff, transparent),
+      radial-gradient(1px 1px at 8% 44%, #fff, transparent), radial-gradient(1.3px 1.3px at 55% 40%, #fff, transparent), radial-gradient(1px 1px at 35% 52%, #fff, transparent); }
+  .night .sky { position: absolute; inset: 0; pointer-events: none; }
+  .night .inner { position: relative; height: 100%; max-width: 1040px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 1fr; align-content: center; gap: 24px; }
+  @media (min-width: 900px) { .night .inner { grid-template-columns: 1fr 1fr; align-items: center; gap: 56px; } }
+  .night .kicker { color: #e3c493; }
+  .night h2 { color: #f5f5f7; }
+  .night .lead { color: rgba(245,245,247,.72); max-width: 460px; }
+  .night .clock { font-size: clamp(56px, 9vw, 112px); font-weight: 800; letter-spacing: -.05em; line-height: 1; margin-top: 22px; font-variant-numeric: tabular-nums; }
+  .night .clock small { display: block; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: rgba(245,245,247,.55); margin-top: 8px; }
+  .notes { display: grid; gap: 10px; align-content: start; }
+  .note-i { display: grid; grid-template-columns: 38px 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 18px;
+    background: rgba(28,30,36,.62); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%);
+    opacity: 0; transform: translateY(14px) scale(.98); transition: opacity .45s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
+  .note-i.on { opacity: 1; transform: none; }
+  .note-i .ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 17px; color: #fff; }
+  .note-i b { display: block; font-size: 15px; font-weight: 650; color: #fff; }
+  .note-i span { display: block; font-size: 13.5px; color: rgba(245,245,247,.68); margin-top: 1px; }
+  .note-i time { font-size: 12px; color: rgba(245,245,247,.5); align-self: start; font-variant-numeric: tabular-nums; }
+  @media (max-width: 899px) { .night .clock { margin-top: 10px; } .night .lead { display: none; } .note-i { padding: 10px 12px; } .note-i span { font-size: 12.5px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .night { height: auto; }
+    .night .stick { position: static; height: auto; padding: 100px 0; background: linear-gradient(to bottom, #1d2a44, #6b4a3a); }
+    .note-i { opacity: 1; transform: none; }
   }
 
   /* Cards */
@@ -535,22 +545,29 @@
   </div>
 </section>
 
-<section class="hscroll" id="how">
-  <div class="sticky">
-    <div class="wrap intro">
-      <p class="kicker">When something breaks</p>
-      <h2>Five steps. Usually in that order.</h2>
-      <p class="lead">Pipelines fail. What matters is how fast you find out, and whether it happens twice.</p>
-
+<section class="night" id="how">
+  <div class="stick" id="nightStick">
+    <div class="stars" id="stars"></div>
+    <svg class="sky" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path id="moon" d="M720 30 a24 24 0 1 0 0 48 a30 30 0 0 1 0 -48 z" fill="#f3efe3"/>
+      <circle id="sun" cx="420" cy="690" r="40" fill="#f6c77d" opacity=".9"/>
+    </svg>
+    <div class="inner">
+      <div>
+        <p class="kicker">When something breaks</p>
+        <h2>One night. Five steps.</h2>
+        <p class="lead">Pipelines fail. What matters is how fast you find out, and whether it happens twice.</p>
+        <div class="clock" id="nClock">02:14<small id="nClockTag">a quiet night</small></div>
+      </div>
+      <div class="notes" id="notes" aria-live="off">
+        <div class="note-i" data-t="134"><div class="ic" style="background:#e0564a">!</div><div><b>crm_sync failed</b><span>Alert in. Ticket opened automatically.</span></div><time>02:14</time></div>
+        <div class="note-i" data-t="151"><div class="ic" style="background:#5b7cfa">?</div><div><b>Found it, upstream</b><span>Source timed out. Not my code, still my problem.</span></div><time>02:31</time></div>
+        <div class="note-i" data-t="185"><div class="ic" style="background:#c9a978">↺</div><div><b>Fixed at the source</b><span>Data recovered. Undocumented logic, now documented.</span></div><time>03:05</time></div>
+        <div class="note-i" data-t="420"><div class="ic" style="background:#3f9d74">✓</div><div><b>Report on time</b><span>Numbers match the source. Before and after, in numbers.</span></div><time>07:00</time></div>
+        <div class="note-i" data-t="421"><div class="ic" style="background:#6e6e73">⚙</div><div><b>Automated</b><span>Next time it fixes itself. Or at least tells me why.</span></div><time>07:01</time></div>
+        <div class="note-i" data-t="510"><div class="ic" style="background:#8c7352">☕</div><div><b>Business arrives</b><span>Nobody noticed. That's the job.</span></div><time>08:30</time></div>
+      </div>
     </div>
-    <div class="track" id="track">
-      <div class="panel"><div class="n">01</div><div><p class="clock">02:14 · alert in, ticket open</p><h3>Notice</h3><p>Monitoring, failure tickets and a morning status that already knows what broke overnight.</p></div></div>
-      <div class="panel"><div class="n">02</div><div><p class="clock">02:31 · found it, upstream</p><h3>Trace</h3><p>Follow the data from source to report. "It failed" is where I start, not where I stop.</p></div></div>
-      <div class="panel"><div class="n">03</div><div><p class="clock">03:05 · fixed where it started</p><h3>Fix at the source</h3><p>Recover missing data and fix the cause, not the symptom. Undocumented logic included.</p></div></div>
-      <div class="panel"><div class="n">04</div><div><p class="clock">07:00 · report on time, numbers match</p><h3>Prove it</h3><p>Before and after, in numbers: runtime, waits, cost, rows. If it can't be measured, it isn't done.</p></div></div>
-      <div class="panel dark"><div class="n">05</div><div><p class="clock">Later · never by hand again</p><h3>Automate it</h3><p>Turn the fix into a system, so nobody has to do it by hand again. Including me.</p></div></div>
-    </div>
-    <div class="hbar"><span id="hbar"></span></div>
   </div>
 </section>
 
@@ -760,7 +777,7 @@
 
       // 4. it ships: the diagram steps back, the result is what remains
       const t4 = reduce ? 1 : ease(seg(p, 0.78, 0.94));
-      built.style.opacity = 1 - 0.93 * t4;
+      built.style.opacity = 1 - t4;
       built.style.transform = `scale(${1 - 0.08 * t4})`; built.style.transformOrigin = '260px 180px';
       card.setAttribute('opacity', t4);
       card.style.transform = `translateY(${(1 - t4) * 16}px)`;
@@ -841,9 +858,45 @@
     }
   })();
 
+
+  // One night: sky, clock and notifications follow the scroll
+  (function () {
+    const sec = document.getElementById('how'), stick = document.getElementById('nightStick');
+    const notes = [...document.querySelectorAll('#notes .note-i')];
+    const clock = document.getElementById('nClock'), tag = document.getElementById('nClockTag');
+    const moon = document.getElementById('moon'), sun = document.getElementById('sun'), stars = document.getElementById('stars');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clamp = v => Math.max(0, Math.min(1, v));
+    const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+    const hex = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+    const NIGHT_T = [5, 7, 13], NIGHT_B = [11, 18, 34], DAWN_T = [43, 64, 104], DAWN_B = [214, 150, 104];
+    // clock keyframes: progress -> minutes after midnight (events land on their times)
+    const K = [[0, 134], [0.08, 134], [0.2, 151], [0.34, 185], [0.62, 420], [0.7, 421], [0.9, 510], [1, 510]];
+    const minutes = p => { for (let i = 1; i < K.length; i++) { if (p <= K[i][0]) { const [p0, m0] = K[i - 1], [p1, m1] = K[i]; return m0 + (m1 - m0) * ((p - p0) / (p1 - p0 || 1)); } } return 510; };
+    const tags = m => m < 150 ? 'something broke' : m < 185 ? 'tracing' : m < 300 ? 'fixed, waiting for the load' : m < 420 ? 'almost morning' : m < 500 ? 'reports are out' : 'business as usual';
+    function update() {
+      const r = sec.getBoundingClientRect();
+      const p = reduce ? 1 : clamp(-r.top / (r.height - innerHeight));
+      const m = Math.round(minutes(p));
+      clock.firstChild.nodeValue = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+      tag.textContent = tags(m);
+      notes.forEach(n => n.classList.toggle('on', m >= +n.dataset.t));
+      const dawn = clamp((m - 300) / 210);
+      const top = hex(mix(NIGHT_T, DAWN_T, dawn)), bot = hex(mix(NIGHT_B, DAWN_B, dawn));
+      if (!reduce) { sec.style.setProperty('--sky-top', top); sec.style.setProperty('--sky-bot', bot); }
+      moon.setAttribute('transform', `translate(0 ${dawn * 300})`); moon.setAttribute('opacity', 1 - dawn);
+      sun.setAttribute('cy', 690 - dawn * 155);
+      stars.style.opacity = 1 - dawn;
+    }
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('touchmove', update, { passive: true });
+    addEventListener('resize', update);
+    addEventListener('load', update);
+    update();
+  })();
+
   // Scroll-driven effects
   const bar = document.getElementById('progress');
-  const hs = document.querySelector('.hscroll'), track = document.getElementById('track'), hbar = document.getElementById('hbar');
   const path = document.getElementById('path'), fill = document.getElementById('pathFill'), steps = path.querySelectorAll('.step');
   const heroInner = document.getElementById('heroInner');
   const links = [...document.querySelectorAll('nav ul a')];
@@ -859,13 +912,7 @@
       heroInner.style.opacity = Math.max(0, 1 - st / (vh * 0.8));
     }
 
-    if (wide()) {
-      const r = hs.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, -r.top / (r.height - vh)));
-      const dist = track.scrollWidth - innerWidth;
-      track.style.transform = `translateX(${-dist * p}px)`;
-      hbar.style.transform = `scaleX(${p})`;
-    } else { track.style.transform = ''; }
+
 
     const qr = q.getBoundingClientRect();
     const qp = Math.min(1, Math.max(0, (vh * 0.85 - qr.top) / (vh * 0.6)));
