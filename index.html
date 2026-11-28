@@ -958,9 +958,16 @@
       if (buf === 'coffee') { buf = ''; coffeeRain(); }
     });
 
-    // tap the hero coffee pill once (works everywhere)
-    const pill = document.querySelector('.live'); let taps = 0, tapT;
-    if (pill) { pill.style.cursor = 'pointer'; pill.addEventListener('click', () => { taps++; clearTimeout(tapT); tapT = setTimeout(() => taps = 0, 1500); if (taps >= 1) { taps = 0; coffeeRain(); } }); }
+    // every coffee on the page is clickable: the hero pill, the side-effect mug, the sketched mug
+    let lastRain = 0;
+    const rainOnce = e => { e.stopPropagation(); const now = Date.now(); if (now - lastRain < 1200) return; lastRain = now; coffeeRain(); };
+    document.querySelectorAll('.live, .side .mug, .sk-mug').forEach(el => {
+      el.style.cursor = 'pointer'; el.style.pointerEvents = 'auto';
+      el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', 'Coffee');
+      el.removeAttribute('aria-hidden');
+      el.addEventListener('click', rainOnce);
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); rainOnce(e); } });
+    });
 
     // five pets: the QA department walks across the keyboard
     window.__egg = {
