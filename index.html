@@ -1313,8 +1313,9 @@ window.__onScroll = [];
     }
     function update(fromScroll) {
       const vh = innerHeight, docH = document.documentElement.scrollHeight;
-      const atEnd = scrollY + vh >= docH - 2;
-      const read = atEnd ? docH : scrollY + vh * 0.5;
+      // reading point = middle of the screen, sliding smoothly to the bottom over the last screen of scroll
+      const maxY = Math.max(1, docH - vh), blend = Math.min(1, Math.max(0, (scrollY - (maxY - vh * 0.8)) / (vh * 0.8)));
+      const read = Math.min(docH, scrollY + vh * (0.5 + 0.5 * blend));
       let cur = 0;
       CH.forEach((c, i) => {
         const prog = Math.max(0, Math.min(1, (read - starts[i]) / (ends[i] - starts[i])));
