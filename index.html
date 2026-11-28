@@ -276,9 +276,9 @@
     <p class="lead reveal right d1">Today I keep company-wide reporting running in Cegeka's internal data team, across on-premises SQL Server, Azure Data Factory and our move to Databricks. The title says Associate. Production incidents don't check titles.</p>
 
     <div class="stats">
-      <div class="stat reveal zoom"><div class="num">4–6<small> h</small></div><div class="label">to map a migration cut-over estimated at a month of manual work</div></div>
+      <div class="stat reveal zoom"><div class="num">6–8<small> h</small></div><div class="label">to map a migration cut-over estimated at a month of manual work</div></div>
       <div class="stat reveal zoom d1"><div class="num"><span class="count" data-to="1000">0</span><small>+</small></div><div class="label">SQL objects analyzed with AI to decide what to retire on-premises</div></div>
-      <div class="stat reveal zoom d2"><div class="num"><span class="count" data-to="1">0</span><small> day</small></div><div class="label">to build the tool that automates the daily pipeline status check</div></div>
+      <div class="stat reveal zoom d2"><div class="num">~1<small> h</small></div><div class="label">to build, with AI, the tool that automates the daily pipeline status check</div></div>
       <div class="stat reveal zoom d3"><div class="num"><span class="count" data-to="97">0</span><small>%</small></div><div class="label">fewer queries stuck waiting on the central reporting server</div></div>
     </div>
   </div>
@@ -288,7 +288,7 @@
   <div class="wrap">
     <p class="kicker reveal">Proof</p>
     <h2 class="reveal">Hours, not a month.</h2>
-    <p class="lead reveal">For our Databricks migration, someone had to work out which on-premises loads could be retired: around 1,000 SQL objects and 100+ tables, each with its own dependencies. The classic way is weeks of reading code. I did it with AI in an afternoon, then turned the result into an automated, reversible decommission job.</p>
+    <p class="lead reveal">For our Databricks migration, someone had to work out which on-premises loads could be retired: around 1,000 SQL objects and 100+ tables, each with its own dependencies. The classic way is weeks of reading code. I did it with AI in a single working day, then turned the result into an automated, reversible decommission job.</p>
     <div class="chart-card reveal zoom">
       <div class="chart-head">
         <h3>Time to map the migration cut-over</h3>
@@ -296,7 +296,7 @@
       </div>
       <div class="cmp" id="cmp">
         <div class="row"><div class="rl">Manual</div><div class="track2"><div class="fillbar slow" style="--w:100%"></div></div><div class="rv">~160 h</div></div>
-        <div class="row"><div class="rl">With AI</div><div class="track2"><div class="fillbar fast" style="--w:3.75%"></div></div><div class="rv strong">4–6 h</div></div>
+        <div class="row"><div class="rl">With AI</div><div class="track2"><div class="fillbar fast" style="--w:5%"></div></div><div class="rv strong">6–8 h</div></div>
       </div>
       <p class="chart-note">Manual estimate: about a month of one engineer's time. Same scope, same checks, a fraction of the time.</p>
     </div>
@@ -364,11 +364,11 @@
         <div class="big">Hours,<br>not a month</div>
         <div>
           <h3>Mapped the Databricks migration cut-over</h3>
-          <p>With AI, analyzed around 1,000 SQL objects and 100+ tables in 4–6 hours to decide which on-premises loads to retire, then built an automated, reversible decommission job.</p>
+          <p>With AI, analyzed around 1,000 SQL objects and 100+ tables in 6–8 hours to decide which on-premises loads to retire, then built an automated, reversible decommission job.</p>
         </div>
       </div>
       <div class="receipt reveal right">
-        <div class="big">1 day</div>
+        <div class="big">~1 hour</div>
         <div>
           <h3>Automated the morning pipeline check</h3>
           <p>One command now replaces the manual check of production pipelines: status, ETA, delays against the usual runtime and failure triage. Mornings start with answers instead of detective work.</p>
