@@ -462,6 +462,18 @@
     background: rgba(28,30,36,.62); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%);
     opacity: 0; transform: translateY(14px) scale(.98); transition: opacity .45s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
   .note-i.on { opacity: 1; transform: none; }
+  .note-i.on { animation: notePop .55s cubic-bezier(.2,1.5,.4,1); }
+  @keyframes notePop { 0% { opacity: 0; transform: translateY(-14px) scale(.92); } 60% { opacity: 1; transform: translateY(2px) scale(1.02); } 100% { transform: none; } }
+  .note-i.alert.on { animation: notePop .55s cubic-bezier(.2,1.5,.4,1), noteShake .5s .45s ease-in-out, alertGlow 2.4s .5s ease-out; }
+  @keyframes noteShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+  @keyframes alertGlow { 0% { box-shadow: 0 0 0 0 rgba(224,86,74,.65); } 100% { box-shadow: 0 0 0 18px rgba(224,86,74,0); } }
+  .night .stick::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at 50% 40%, rgba(224,86,74,.0), rgba(224,86,74,.35)); }
+  .night .stick.flash::after { animation: redFlash .9s ease-out; }
+  @keyframes redFlash { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: 0; } }
+  .night .stars { animation: twinkle 4s ease-in-out infinite alternate; }
+  @keyframes twinkle { from { filter: brightness(.7); } to { filter: brightness(1.3); } }
+  @media (max-width: 899px) { .night .inner { align-content: start; padding-top: 70px; gap: 14px; } .night .clock { font-size: 54px; } .note-i { padding: 8px 12px; } .notes { gap: 7px; } .note-i .ic { width: 32px; height: 32px; font-size: 15px; } .note-i { grid-template-columns: 32px 1fr auto; } }
+
   .note-i .ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 17px; color: #fff; }
   .note-i b { display: block; font-size: 15px; font-weight: 650; color: #fff; }
   .note-i span { display: block; font-size: 13.5px; color: rgba(245,245,247,.68); margin-top: 1px; }
@@ -749,9 +761,11 @@
         <div class="clock" id="nClock">02:14<small id="nClockTag">a quiet night</small></div>
       </div>
       <div class="notes" id="notes" aria-live="off">
-        <div class="note-i" data-t="134"><div class="ic" style="background:#e0564a">!</div><div><b>crm_sync failed</b><span>Alert in. Ticket opened automatically.</span></div><time>02:14</time></div>
+        <div class="note-i alert" data-t="134"><div class="ic" style="background:#e0564a">!</div><div><b>crm_sync failed</b><span>Alert in. Ticket opened automatically.</span></div><time>02:14</time></div>
         <div class="note-i" data-t="151"><div class="ic" style="background:#5b7cfa">?</div><div><b>Found it, upstream</b><span>Source timed out. Not my code, still my problem.</span></div><time>02:31</time></div>
         <div class="note-i" data-t="185"><div class="ic" style="background:#c9a978">↺</div><div><b>Fixed at the source</b><span>Data recovered. Undocumented logic, now documented.</span></div><time>03:05</time></div>
+        <div class="note-i" data-t="220"><div class="ic" style="background:#2f9fb0">⟳</div><div><b>Backfill running</b><span>Missing rows coming back. Coffee number one.</span></div><time>03:40</time></div>
+        <div class="note-i" data-t="330"><div class="ic" style="background:#7d6cf0">Σ</div><div><b>Checks passed</b><span>Row counts and totals match the source.</span></div><time>05:30</time></div>
         <div class="note-i" data-t="420"><div class="ic" style="background:#3f9d74">✓</div><div><b>Report on time</b><span>Numbers match the source. Before and after, in numbers.</span></div><time>07:00</time></div>
         <div class="note-i" data-t="421"><div class="ic" style="background:#6e6e73">⚙</div><div><b>Automated</b><span>Next time it fixes itself. Or at least tells me why.</span></div><time>07:01</time></div>
         <div class="note-i" data-t="510"><div class="ic" style="background:#8c7352">☕</div><div><b>Business arrives</b><span>Nobody noticed. That's the job.</span></div><time>08:30</time></div>
@@ -1184,17 +1198,21 @@ window.__onScroll = [];
     const hex = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
     const NIGHT_T = [5, 7, 13], NIGHT_B = [11, 18, 34], DAWN_T = [43, 64, 104], DAWN_B = [214, 150, 104];
     // clock keyframes: progress -> minutes after midnight (events land on their times)
-    const K = [[0, 134], [0.08, 134], [0.2, 151], [0.34, 185], [0.62, 420], [0.7, 421], [0.9, 510], [1, 510]];
+    const K = [[0, 120], [0.05, 134], [0.17, 151], [0.29, 185], [0.41, 220], [0.55, 330], [0.68, 420], [0.76, 421], [0.9, 510], [1, 510]];
     const minutes = p => { for (let i = 1; i < K.length; i++) { if (p <= K[i][0]) { const [p0, m0] = K[i - 1], [p1, m1] = K[i]; return m0 + (m1 - m0) * ((p - p0) / (p1 - p0 || 1)); } } return 510; };
-    const tags = m => m < 150 ? 'something broke' : m < 185 ? 'tracing' : m < 300 ? 'fixed, waiting for the load' : m < 420 ? 'almost morning' : m < 500 ? 'reports are out' : 'business as usual';
+    const tags = m => m < 134 ? 'a quiet night' : m < 151 ? 'something broke' : m < 185 ? 'tracing' : m < 220 ? 'fixing at the source' : m < 330 ? 'backfilling' : m < 420 ? 'checking, almost morning' : m < 500 ? 'reports are out' : 'business as usual';
     function update() {
       const p = reduce ? 1 : clamp((scrollY - nbox.top) / Math.max(1, nbox.h - innerHeight));
       if (p === lastN) return; lastN = p;
       const m = Math.round(minutes(p));
       clock.firstChild.nodeValue = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
       tag.textContent = tags(m);
-      notes.forEach(n => n.classList.toggle('on', m >= +n.dataset.t));
-      const dawn = clamp((m - 300) / 210);
+      notes.forEach(n => {
+        const on = m >= +n.dataset.t, was = n.classList.contains('on');
+        n.classList.toggle('on', on);
+        if (on && !was && !reduce && n.classList.contains('alert')) { stick.classList.remove('flash'); void stick.offsetWidth; stick.classList.add('flash'); }
+      });
+      const dawn = Math.pow(clamp((m - 134) / 376), 1.6);
       const top = hex(mix(NIGHT_T, DAWN_T, dawn)), bot = hex(mix(NIGHT_B, DAWN_B, dawn));
       if (!reduce) stick.style.background = `linear-gradient(to bottom, ${top}, ${bot})`;
       moon.style.transform = `translateY(${dawn * (innerWidth < 900 ? 30 : 140)}px)`; moon.style.opacity = Math.max(0, 1 - dawn * 1.6);
