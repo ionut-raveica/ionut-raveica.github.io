@@ -526,9 +526,8 @@
   <div class="wrap">
     <p class="kicker reveal left">About</p>
     <h2 class="reveal left">Arguing with databases longer than with economists.</h2>
-    <p class="lead reveal right">I wrote my first SQL on Oracle in a computer science high school, then studied economics at a school of management. Both stuck, but the databases won on hours: I've spent more time arguing with query plans than with economists.</p>
-    <p class="lead reveal right d1">The management side is why I ask what a number is for before I ask how to calculate it. Budgets, KPIs and decisions run on these reports, so <strong>I care whether the query runs, and even more whether the number means what the report claims it means.</strong></p>
-    <p class="lead reveal right d2">Today I keep company-wide reporting running on an enterprise data platform: on-premises SQL Server, Azure Data Factory and a move to Databricks. The title says Associate. Production incidents don't check titles.</p>
+    <p class="lead reveal right">First SQL in a computer science high school, then a degree in economics. The databases won on hours, but economics taught me to ask what a number is for.</p>
+    <p class="lead reveal right d1"><strong>So I care whether the query runs, and even more whether the number means what the report says.</strong> Today: company-wide reporting on SQL Server, Azure Data Factory and a move to Databricks.</p>
     <div class="sqlcard reveal" id="sqlCard" aria-label="Example: a query runs fine, but the real question is what the number means.">
       <div class="bar"><i></i><i></i><i></i><span>monthly_report.sql</span></div>
       <pre id="sqlCode"></pre>
@@ -543,7 +542,7 @@
   <div class="wrap">
     <p class="kicker reveal">Proof</p>
     <h2 class="reveal">Hours, not a month.</h2>
-    <p class="lead reveal">For a Databricks migration, someone had to work out which on-premises loads could be retired: around 1,000 SQL objects and 100+ tables, each with its own dependencies. The classic way is weeks of reading code. I did it with AI in a single working day, then turned the result into an automated, reversible decommission job.</p>
+    <p class="lead reveal">For a Databricks migration: which on-premises loads can be retired? About 1,000 SQL objects and 100+ tables to check. Manually, weeks of reading code. With AI, one working day, plus an automated, reversible decommission job.</p>
     <div class="chart-card reveal zoom">
       <div class="chart-head">
         <h3>Time to map the migration cut-over</h3>
@@ -553,8 +552,8 @@
         <div class="row"><div class="rl">Manual</div><div class="track2"><div class="fillbar slow" style="--w:100%"></div></div><div class="rv">~160 h</div></div>
         <div class="row"><div class="rl">With AI</div><div class="track2"><div class="fillbar fast" style="--w:5%"></div></div><div class="rv strong">6–8 h</div></div>
       </div>
-      <p class="chart-note">Manual estimate: about a month of one engineer's time. Same scope, same checks, a fraction of the time.</p>
-      <div class="speed"><b>~20×</b><span>faster. Same checks. Same engineer, slightly less tired.</span></div>
+      <p class="chart-note">Manual estimate: about a month of one engineer's time.</p>
+      <div class="speed"><b>~20×</b><span>faster. Same checks. Less tired engineer.</span></div>
     </div>
   </div>
 </section>
@@ -568,7 +567,7 @@
         <div class="big">~1 hour</div>
         <div>
           <h3>Automated the morning pipeline check</h3>
-          <p>One command now replaces the manual check of production pipelines: status, ETA, delays against the usual runtime and failure triage. Mornings start with answers instead of detective work.</p>
+          <p>One command replaces the manual morning check: status, ETA, delays and failure triage.</p>
           <div class="term" id="term">
             <div class="ln cmd"><span class="dim">$</span> status --morning</div>
             <div class="ln"><span class="nm">finance_daily</span><span class="ok">✓ on time</span></div>
@@ -583,7 +582,7 @@
         <div class="big">−97%</div>
         <div>
           <h3>Calmed down the central reporting server</h3>
-          <p>A handful of heavy queries were holding everyone else up. Fair limits per workload and automated cleanup cut the waiting by 97%, and the longest wait from 136 minutes to 5.</p>
+          <p>A few heavy queries held everyone up. Fair limits and automated cleanup cut the waiting by 97%.</p>
           <div class="lane"><span>Before</span><svg viewBox="0 0 300 64" aria-label="Before: a heavy query blocks a queue of annoyed queries."><line class="road" x1="0" y1="50" x2="300" y2="50"/><g class="big-a"><circle cx="30" cy="30" r="20" fill="var(--bad)"/><path d="M19.0 22.4 l8.0 3.5999999999999996 M41.0 22.4 l-8.0 3.5999999999999996" stroke="#2a0e0a" stroke-width="2.6" stroke-linecap="round"/><circle cx="24.0" cy="29.0" r="2.2" fill="#2a0e0a"/><circle cx="36.0" cy="29.0" r="2.2" fill="#2a0e0a"/><path d="M24.0 38.4 q6.0 -4.4 12.0 0" fill="none" stroke="#2a0e0a" stroke-width="2.2" stroke-linecap="round"/></g><text class="bang" x="20" y="4">!!</text><g class="ball-a d1"><circle cx="66" cy="39" r="11" fill="var(--bad)"/><path d="M59.95 34.82 l4.4 1.98 M72.05 34.82 l-4.4 1.98" stroke="#2a0e0a" stroke-width="1.4" stroke-linecap="round"/><circle cx="62.7" cy="38.45" r="1.2" fill="#2a0e0a"/><circle cx="69.3" cy="38.45" r="1.2" fill="#2a0e0a"/><path d="M62.7 43.62 q3.3 -2.42 6.6 0" fill="none" stroke="#2a0e0a" stroke-width="1.3" stroke-linecap="round"/></g><g class="ball-a d2"><circle cx="92" cy="39" r="11" fill="var(--bad)"/><path d="M85.95 34.82 l4.4 1.98 M98.05 34.82 l-4.4 1.98" stroke="#2a0e0a" stroke-width="1.4" stroke-linecap="round"/><circle cx="88.7" cy="38.45" r="1.2" fill="#2a0e0a"/><circle cx="95.3" cy="38.45" r="1.2" fill="#2a0e0a"/><path d="M88.7 43.62 q3.3 -2.42 6.6 0" fill="none" stroke="#2a0e0a" stroke-width="1.3" stroke-linecap="round"/></g><g class="ball-a d3"><circle cx="118" cy="39" r="11" fill="var(--bad)"/><path d="M111.95 34.82 l4.4 1.98 M124.05 34.82 l-4.4 1.98" stroke="#2a0e0a" stroke-width="1.4" stroke-linecap="round"/><circle cx="114.7" cy="38.45" r="1.2" fill="#2a0e0a"/><circle cx="121.3" cy="38.45" r="1.2" fill="#2a0e0a"/><path d="M114.7 43.62 q3.3 -2.42 6.6 0" fill="none" stroke="#2a0e0a" stroke-width="1.3" stroke-linecap="round"/></g><g class="ball-a d4"><circle cx="144" cy="39" r="11" fill="var(--bad)"/><path d="M137.95 34.82 l4.4 1.98 M150.05 34.82 l-4.4 1.98" stroke="#2a0e0a" stroke-width="1.4" stroke-linecap="round"/><circle cx="140.7" cy="38.45" r="1.2" fill="#2a0e0a"/><circle cx="147.3" cy="38.45" r="1.2" fill="#2a0e0a"/><path d="M140.7 43.62 q3.3 -2.42 6.6 0" fill="none" stroke="#2a0e0a" stroke-width="1.3" stroke-linecap="round"/></g><g class="ball-a d5"><circle cx="170" cy="39" r="11" fill="var(--bad)"/><path d="M163.95 34.82 l4.4 1.98 M176.05 34.82 l-4.4 1.98" stroke="#2a0e0a" stroke-width="1.4" stroke-linecap="round"/><circle cx="166.7" cy="38.45" r="1.2" fill="#2a0e0a"/><circle cx="173.3" cy="38.45" r="1.2" fill="#2a0e0a"/><path d="M166.7 43.62 q3.3 -2.42 6.6 0" fill="none" stroke="#2a0e0a" stroke-width="1.3" stroke-linecap="round"/></g><g class="ball-a d1"><circle cx="196" cy="39" r="11" fill="var(--bad)"/><path d="M189.95 34.82 l4.4 1.98 M202.05 34.82 l-4.4 1.98" stroke="#2a0e0a" stroke-width="1.4" stroke-linecap="round"/><circle cx="192.7" cy="38.45" r="1.2" fill="#2a0e0a"/><circle cx="199.3" cy="38.45" r="1.2" fill="#2a0e0a"/><path d="M192.7 43.62 q3.3 -2.42 6.6 0" fill="none" stroke="#2a0e0a" stroke-width="1.3" stroke-linecap="round"/></g><g class="ball-a d2"><circle cx="222" cy="39" r="11" fill="var(--bad)"/><path d="M215.95 34.82 l4.4 1.98 M228.05 34.82 l-4.4 1.98" stroke="#2a0e0a" stroke-width="1.4" stroke-linecap="round"/><circle cx="218.7" cy="38.45" r="1.2" fill="#2a0e0a"/><circle cx="225.3" cy="38.45" r="1.2" fill="#2a0e0a"/><path d="M218.7 43.62 q3.3 -2.42 6.6 0" fill="none" stroke="#2a0e0a" stroke-width="1.3" stroke-linecap="round"/></g><g class="ball-a d3"><circle cx="248" cy="39" r="11" fill="var(--bad)"/><path d="M241.95 34.82 l4.4 1.98 M254.05 34.82 l-4.4 1.98" stroke="#2a0e0a" stroke-width="1.4" stroke-linecap="round"/><circle cx="244.7" cy="38.45" r="1.2" fill="#2a0e0a"/><circle cx="251.3" cy="38.45" r="1.2" fill="#2a0e0a"/><path d="M244.7 43.62 q3.3 -2.42 6.6 0" fill="none" stroke="#2a0e0a" stroke-width="1.3" stroke-linecap="round"/></g></svg></div>
           <div class="lane"><span>After</span><svg viewBox="0 0 300 64" aria-label="After: queries flow freely and happily."><line class="road" x1="0" y1="50" x2="300" y2="50"/><g class="ball-h h1"><g class="spin"><circle cx="20" cy="38" r="11" fill="var(--good)"/></g><circle cx="16.5" cy="35.5" r="1.4" fill="#0d2a1e"/><circle cx="23.5" cy="35.5" r="1.4" fill="#0d2a1e"/><path d="M15.5 40 q4.5 4 9 0" fill="none" stroke="#0d2a1e" stroke-width="1.6" stroke-linecap="round"/></g><g class="ball-h h2"><g class="spin"><circle cx="20" cy="38" r="11" fill="var(--good)"/></g><circle cx="16.5" cy="35.5" r="1.4" fill="#0d2a1e"/><circle cx="23.5" cy="35.5" r="1.4" fill="#0d2a1e"/><path d="M15.5 40 q4.5 4 9 0" fill="none" stroke="#0d2a1e" stroke-width="1.6" stroke-linecap="round"/></g><g class="ball-h h3"><g class="spin"><circle cx="20" cy="38" r="11" fill="var(--good)"/></g><circle cx="16.5" cy="35.5" r="1.4" fill="#0d2a1e"/><circle cx="23.5" cy="35.5" r="1.4" fill="#0d2a1e"/><path d="M15.5 40 q4.5 4 9 0" fill="none" stroke="#0d2a1e" stroke-width="1.6" stroke-linecap="round"/></g></svg></div>
           <div class="side"><svg class="mug" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10 h11 v5 a5 5 0 0 1 -5 5 h-1 a5 5 0 0 1 -5 -5 z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 11.5 h1.6 a2.4 2.4 0 0 1 0 4.8 h-1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="st" d="M8.5 7 q-1 -1.5 0 -3" fill="none" stroke-width="1.4" stroke-linecap="round"/><path class="st s2" d="M11 7 q-1 -1.5 0 -3" fill="none" stroke-width="1.4" stroke-linecap="round"/><path class="st s3" d="M13.5 7 q-1 -1.5 0 -3" fill="none" stroke-width="1.4" stroke-linecap="round"/></svg><p class="aside" style="color:var(--muted)">Side effect: coffee breaks got noticeably shorter.</p></div>
@@ -679,27 +678,27 @@
 <section id="work">
   <div class="wrap">
     <p class="kicker reveal">What I do</p>
-    <h2 class="reveal">Keep the data flowing. Fast, and to the right people.</h2>
+    <h2 class="reveal">Keep the data flowing.</h2>
     <div class="grid">
       <div class="card reveal left">
         <div class="icon"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></div>
         <h3>Build and run pipelines</h3>
-        <p>SSIS packages and SQL jobs orchestrated in Control-M and SQL Agent on-premises, plus Azure Data Factory pipelines I run, troubleshoot, update and build.</p>
+        <p>SSIS and SQL jobs in Control-M and SQL Agent, plus Azure Data Factory.</p>
       </div>
       <div class="card reveal right">
         <div class="icon"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
         <h3>Move to the cloud, carefully</h3>
-        <p>I review what moves to Databricks against the warehouse it replaces, and work out what can be safely retired on-premises.</p>
+        <p>What moves to Databricks, and what can safely retire on-premises.</p>
       </div>
       <div class="card reveal left">
         <div class="icon"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
         <h3>Make it faster</h3>
-        <p>Indexes, queries, load concurrency and compute sizing. Code from other engineers gets reviewed, refactored and left better than I found it.</p>
+        <p>Indexes, queries, load patterns. Other people's code included.</p>
       </div>
       <div class="card reveal right">
         <div class="icon"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></div>
         <h3>Deliver data people use</h3>
-        <p>Reports and datasets in Power BI, SSAS and SSRS for finance, HR, sales and IT, shipped through Git and Azure DevOps.</p>
+        <p>Power BI, SSAS and SSRS for finance, HR, sales and IT.</p>
       </div>
     </div>
   </div>
@@ -728,15 +727,15 @@
 <section class="alt" id="next">
   <div class="wrap">
     <p class="kicker reveal">The path</p>
-    <h2 class="reveal">From SQL in high school to data systems that look after themselves.</h2>
-    <p class="lead reveal">Next stop: pipelines that monitor themselves, investigate their own failures and give the business the data it needs, when it needs it. Built with AI, checked by me.</p>
+    <h2 class="reveal">From SQL in high school to systems that fix themselves.</h2>
+    
     <div class="path" id="path">
       <div class="fill" id="pathFill"></div>
-      <div class="step"><p class="when">2014 – 2018</p><h3>Mathematics &amp; Computer Science</h3><p>"Grigore C. Moisil" High School, Iași, intensive informatics. First SQL, Oracle certificate.</p></div>
+      <div class="step"><p class="when">2014 – 2018</p><h3>Mathematics &amp; Computer Science</h3><p>"Grigore C. Moisil" High School, Iași. First SQL.</p></div>
       <div class="step"><p class="when">2018 – 2021</p><h3>Bachelor's in Business / Managerial Economics</h3><p>Griffiths School of Management, Emanuel University of Oradea.</p></div>
-      <div class="step"><p class="when">2022 – 2023</p><h3>Catalog Associate, Amazon</h3><p>Product catalog data for customers: fixing listing errors, working with vendors, onboarding sellers. Where data quality stopped being abstract.</p></div>
-      <div class="step"><p class="when">2023 – now</p><h3>Associate Data Engineer</h3><p>Enterprise data platform. Reporting, pipelines, performance and a move to Databricks.</p></div>
-      <div class="step"><p class="when">Next</p><h3>AI-powered DataOps</h3><p>From fixing pipelines by hand to building the systems that fix themselves.</p></div>
+      <div class="step"><p class="when">2022 – 2023</p><h3>Catalog Associate, Amazon</h3><p>Catalog data, vendors, sellers. Where data quality got real.</p></div>
+      <div class="step"><p class="when">2023 – now</p><h3>Associate Data Engineer</h3><p>Reporting, pipelines, performance, cloud migration.</p></div>
+      <div class="step"><p class="when">Next</p><h3>AI-powered DataOps</h3><p>Systems that monitor, investigate and fix themselves. Built with AI, checked by me.</p></div>
     </div>
   </div>
 </section>
@@ -766,7 +765,7 @@
     </div>
     <p class="kicker reveal">Contact</p>
     <h2 class="reveal zoom">Let's talk data. Or drums.</h2>
-    <p class="lead reveal">Based in Romania, open to remote B2B work anywhere in the EU. No buzzwords, just a direct conversation.</p>
+    <p class="lead reveal">Remote B2B, anywhere in the EU. No buzzwords.</p>
     <p class="reply reveal">Reply time: usually same day. Faster than most nightly loads.</p>
     <div class="cta reveal">
       <a class="btn primary magnet" href="mailto:raveicaionutdaniel@gmail.com">Email me</a>
