@@ -239,6 +239,15 @@
   .catsvg.petted .tail { animation-duration: .7s; }
   .catsvg.petted .body { animation: purrshake .12s linear infinite; }
   @keyframes purrshake { 50% { transform: translateY(.6px); } }
+
+  .catsvg .paw > * { transform-box: fill-box; transform-origin: 50% 100%; }
+  .catsvg .pawfill { fill: var(--bg); stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; }
+  .catsvg .toe { stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+  .catsvg.typing .pl > * { animation: tapL .22s ease-in-out infinite; }
+  .catsvg.typing .pr > * { animation: tapR .22s ease-in-out infinite; }
+  @keyframes tapL { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px) rotate(-6deg); } }
+  @keyframes tapR { 0%, 100% { transform: translateY(-5px) rotate(6deg); } 50% { transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) { .catsvg.typing .pl > *, .catsvg.typing .pr > * { animation: none; } }
   .typed { margin-top: 6px; min-height: 20px; font: 600 13px ui-monospace, "SF Mono", Consolas, monospace; color: var(--muted); letter-spacing: .02em; }
   .typed::after { content: "▍"; color: var(--accent); animation: blink 1s steps(1) infinite; }
   .catctl { display: flex; gap: 10px; align-items: center; margin-top: 6px; font-size: 12px; color: var(--muted); }
@@ -879,7 +888,8 @@
             <path class="line happy" d="M100 73 q5 -5 10 0 M120 73 q5 -5 10 0" stroke-width="2"/>
             <path class="line" d="M112 81 l3 3 l3 -3"/>
             <path class="line" d="M96 82 h-8 m8 4 l-7 3 m42 -7 h8 m-8 4 l7 3" stroke-width="1.4"/>
-            <path class="line" d="M96 118 q-4 4 -10 3 m48 -3 q4 4 10 3" stroke-width="2"/>
+            <g class="paw pl" transform="translate(0 7)"><path d="M96 112 q-2 8 4 11 q7 2 11 -2 q2 -5 -2 -10" class="pawfill"/><path d="M101 122 v-3 M105.5 122.5 v-3" class="toe"/></g>
+            <g class="paw pr" transform="translate(0 7)"><path d="M120 111 q-3 6 0 10 q5 4 11 2 q5 -3 3 -11" class="pawfill"/><path d="M125 122.5 v-3 M129.5 122 v-3" class="toe"/></g>
           </g>
         </svg>
       </div>
@@ -1111,8 +1121,10 @@ window.__onScroll = [];
         const msg = 'do business with this human';
         let i = 0;
         typed.textContent = '';
+        const catEl = document.getElementById('cat');
         const step = () => {
           typed.textContent = msg.slice(0, ++i);
+          catEl.classList.add('typing'); clearTimeout(step.t); step.t = setTimeout(() => catEl.classList.remove('typing'), 400);
           const k = keys[Math.floor(Math.random() * keys.length)];
           k.classList.add('on'); setTimeout(() => k.classList.remove('on'), 180);
           if (i < msg.length) setTimeout(step, reduce ? 0 : 90);
@@ -1365,6 +1377,7 @@ window.__onScroll = [];
       }
       text = (text + runs[Math.floor(Math.random() * runs.length)]).slice(-26);
       typed.textContent = text;
+      cat.classList.add('typing'); clearTimeout(press.t); press.t = setTimeout(() => cat.classList.remove('typing'), 700);
     }
     let typing = 0;
     if (!reduce) new IntersectionObserver(es => es.forEach(e => { clearInterval(typing); typing = e.isIntersecting ? setInterval(press, 2300) : 0; })).observe(cat);
