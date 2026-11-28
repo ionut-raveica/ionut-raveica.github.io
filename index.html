@@ -68,10 +68,18 @@
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
   /* Chapter progress */
-  #chapters { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; display: flex; gap: 3px; padding: 0 3px; pointer-events: none; }
-  #chapters .seg { flex: var(--w, 1) 1 0; background: color-mix(in srgb, var(--text) 12%, transparent); border-radius: 2px; overflow: hidden; }
+  #chapters { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; display: flex; gap: 3px; padding: 0 3px; }
+  #chapters .seg { position: relative; flex: var(--w, 1) 1 0; min-width: 18px; height: 22px; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  #chapters .seg .bar { position: absolute; left: 0; right: 0; top: 0; height: 3px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--text) 14%, transparent); transition: height .15s; }
   #chapters .seg i { display: block; height: 100%; background: var(--text); opacity: .55; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
   #chapters .seg.cur i { background: var(--accent); opacity: 1; }
+  #chapters .seg:hover .bar, #chapters .seg:focus-visible .bar { height: 6px; }
+  #chapters .seg::after { content: attr(data-name); position: absolute; top: 12px; left: 50%; transform: translateX(-50%) translateY(-4px); padding: 4px 9px; border-radius: 8px;
+    font: 600 12px Inter, -apple-system, sans-serif; white-space: nowrap; color: var(--bg); background: var(--text); opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; }
+  #chapters .seg:hover::after, #chapters .seg:focus-visible::after { opacity: 1; transform: translateX(-50%); }
+  #chapters .seg:first-child::after { left: 8px; transform: none; }
+  #chapters .seg:last-child::after { left: auto; right: 4px; transform: none; }
+  #chapters .seg:focus-visible { outline: none; }
   nav ul a { position: relative; }
   nav ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 2px; border-radius: 2px; background: var(--accent);
     transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
@@ -487,7 +495,7 @@
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
-<div id="chapters" aria-hidden="true"></div>
+<div id="chapters" role="navigation" aria-label="Chapters"></div>
 <div id="chapterPill" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle class="trk" cx="12" cy="12" r="9" fill="none" stroke-width="3"/><circle class="val" id="pillRing" cx="12" cy="12" r="9" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="56.55" stroke-dashoffset="56.55"/></svg><span id="pillName">Intro</span><small id="pillNum">1/8</small></div>
 
 <nav>
@@ -1018,7 +1026,17 @@
     const wrap = document.getElementById('chapters'), pill = document.getElementById('chapterPill');
     const ring = document.getElementById('pillRing'), pName = document.getElementById('pillName'), pNum = document.getElementById('pillNum');
     const navLinks = [...document.querySelectorAll('nav ul a')];
-    const segs = CH.map(() => { const d = document.createElement('div'); d.className = 'seg'; d.appendChild(document.createElement('i')); wrap.appendChild(d); return d; });
+    const segs = CH.map((c, idx) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'seg';
+      b.dataset.name = c.name; b.setAttribute('aria-label', 'Go to ' + c.name);
+      const bar = document.createElement('span'); bar.className = 'bar'; bar.appendChild(document.createElement('i')); b.appendChild(bar);
+      b.addEventListener('click', () => {
+        const navH = (document.querySelector('nav:not(#chapters)') || {}).offsetHeight || 0;
+        const y = idx === 0 ? 0 : Math.max(0, starts[idx] - (c.id === 'workshop' || c.id === 'how' ? 0 : navH));
+        scrollTo({ top: y + 1, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      });
+      wrap.appendChild(b); return b;
+    });
     let starts = [], ends = [], hideT;
     function measure() {
       const docH = document.documentElement.scrollHeight;
