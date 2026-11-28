@@ -1149,7 +1149,9 @@ window.__onScroll = [];
       const atCat = cat ? cat.getBoundingClientRect().top < innerHeight * 0.75 : scrollY + innerHeight >= document.documentElement.scrollHeight - 60;
       if (!atCat) return;
       const n = readCount();
-      if (n < Math.ceil(els.length / 2)) return;
+      const total = els.reduce((t, x) => t + dwell.get(x) + (since.has(x) ? Date.now() - since.get(x) : 0), 0);
+      // read: at least half the chapters for 1.5 s each, or about 25 s of reading in total
+      if (n < Math.ceil(els.length / 2) && total < 25000) return;
       shown = true; try { sessionStorage.setItem('etlDone', '1'); } catch (e) {}
       const sec = Math.round((Date.now() - t0) / 1000);
       visited.add(document.getElementById('contact')); const done = els.filter(x => visited.has(x)).length; document.getElementById('etlRead').textContent = done + ' of ' + els.length + ' chapters about me';
