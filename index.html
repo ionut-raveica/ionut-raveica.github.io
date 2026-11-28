@@ -332,6 +332,25 @@
   /* Isolate sections so a change in one does not repaint the others */
   section, header.hero { contain: paint; }
 
+
+  /* Easter egg 3: the reader completes an ETL run */
+  #etlDone { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 80; width: min(420px, calc(100vw - 32px));
+    transform: translate(-50%, 24px); opacity: 0; pointer-events: none; transition: opacity .45s ease, transform .55s cubic-bezier(.2,.7,.2,1);
+    background: var(--card); color: var(--text); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); border-radius: 22px; box-shadow: 0 24px 60px rgba(0,0,0,.25); padding: 20px 20px 18px; }
+  #etlDone.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  body:has(#etlDone.show) #chapterPill, body:has(#etlDone.show) #chapterMenu { opacity: 0 !important; pointer-events: none !important; }
+  #etlDone .hd { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
+  #etlDone .hd .ok { width: 22px; height: 22px; border-radius: 50%; background: var(--good); display: grid; place-items: center; color: var(--bg); font-size: 13px; font-weight: 800; }
+  #etlDone .x { margin-left: auto; border: 0; background: transparent; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; padding: 4px 6px; border-radius: 8px; }
+  #etlDone .x:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
+  #etlDone ol { list-style: none; margin: 14px 0 12px; padding: 0; display: grid; gap: 8px; font-size: 14.5px; }
+  #etlDone li { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: baseline; opacity: 0; transform: translateX(-6px); transition: opacity .35s, transform .35s; }
+  #etlDone.show li { opacity: 1; transform: none; }
+  #etlDone li:nth-child(2) { transition-delay: .25s; } #etlDone li:nth-child(3) { transition-delay: .5s; }
+  #etlDone li b { font: 700 12px ui-monospace, "SF Mono", Consolas, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  #etlDone p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  #etlDone p strong { color: var(--text); font-weight: 600; }
+
   /* ---- Extras ---- */
   .live { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; padding: 8px 16px; border-radius: 980px; font-size: 14px; color: var(--muted);
     border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); background: color-mix(in srgb, var(--card) 60%, transparent); backdrop-filter: blur(8px); }
@@ -842,9 +861,18 @@
 </section>
 
 </main>
+<div id="etlDone" role="dialog" aria-live="polite" aria-label="ETL run complete">
+  <div class="hd"><span class="ok">✓</span>ETL run complete<button type="button" class="x" id="etlClose" aria-label="Close">×</button></div>
+  <ol>
+    <li><b>Extract</b><span id="etlRead">chapters read</span></li>
+    <li><b>Transform</b><span>story → context</span></li>
+    <li><b>Load</b><span>into your next decision</span></li>
+  </ol>
+  <p><strong id="etlTime">Runtime 00:00.</strong> Turns out life is an ETL flow too: we extract experience, transform it into judgment, and load it into what we do next.</p>
+</div>
 <div id="toast" role="status" aria-live="polite"></div>
 <footer>
-  <div class="wrap">© <span id="y">2026</span> Ionuț Raveica · Romania · Open to remote B2B work across the EU<div class="egg-hint">There's an easter egg. Two, actually. Tip: ask for a coffee, and pet the cat.</div></div>
+  <div class="wrap">© <span id="y">2026</span> Ionuț Raveica · Romania · Open to remote B2B work across the EU<div class="egg-hint">There's an easter egg. Three, actually. Tip: ask for a coffee, and pet the cat.</div></div>
 </footer>
 
 <script>
@@ -1058,6 +1086,38 @@ window.__onScroll = [];
     console.log('%cHi, fellow engineer.', 'font: 700 16px Inter, sans-serif; color: #c9a978');
     console.log('%cSELECT * FROM opportunities WHERE remote = 1 AND drama = 0;', 'font: 13px monospace; color: #6cc39d');
     console.log('Two eggs on this page: one purrs, one needs caffeine. Type it (or tap the cup).');
+  })();
+
+
+  // Easter egg 3: read at least half the chapters and reach the end -> ETL run complete
+  (function () {
+    const box = document.getElementById('etlDone'); if (!box) return;
+    const ids = ['top', 'about', 'proof', 'workshop', 'how', 'work', 'next', 'contact'];
+    const els = ids.map(id => document.getElementById(id)).filter(Boolean);
+    const dwell = new Map(els.map(e => [e, 0])), since = new Map();
+    const t0 = Date.now(); let shown = false;
+    try { shown = sessionStorage.getItem('etlDone') === '1'; } catch (e) {}
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) since.set(e.target, Date.now());
+      else if (since.has(e.target)) { dwell.set(e.target, dwell.get(e.target) + Date.now() - since.get(e.target)); since.delete(e.target); }
+    }), { threshold: 0.35 });
+    els.forEach(e => io.observe(e));
+    const readCount = () => els.filter(e => dwell.get(e) + (since.has(e) ? Date.now() - since.get(e) : 0) >= 1500).length;
+    function check() {
+      if (shown) return;
+      const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 60;
+      if (!atEnd) return;
+      const n = readCount();
+      if (n < Math.ceil(els.length / 2)) return;
+      shown = true; try { sessionStorage.setItem('etlDone', '1'); } catch (e) {}
+      const sec = Math.round((Date.now() - t0) / 1000);
+      document.getElementById('etlRead').textContent = n + ' of ' + els.length + ' chapters read';
+      document.getElementById('etlTime').textContent = 'Runtime ' + String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0') + '.';
+      setTimeout(() => box.classList.add('show'), 600);
+    }
+    window.__onScroll.push(check);
+    document.getElementById('etlClose').addEventListener('click', () => box.classList.remove('show'));
+    addEventListener('keydown', e => { if (e.key === 'Escape') box.classList.remove('show'); });
   })();
 
   // ---- Extras ----
