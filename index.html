@@ -196,7 +196,7 @@
   }
 
   /* Horizontal scroll */
-  .hscroll { height: 260vh; padding: 0; background: var(--bg); }
+  .hscroll { height: 260vh; padding: 0; background: var(--bg-alt); }
   .hscroll .sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
   .hscroll .intro { padding-bottom: 36px; width: 100%; }
   .track { display: flex; gap: 24px; padding: 0 max(24px, calc((100vw - 1040px) / 2 + 24px)); will-change: transform; }
@@ -291,9 +291,8 @@
       <li><a href="#about">About</a></li>
       <li><a href="#proof">Proof</a></li>
       <li><a href="#workshop">Workshop</a></li>
-      <li><a href="#how">How</a></li>
       <li><a href="#work">Work</a></li>
-      <li><a href="#next">Next</a></li>
+      <li><a href="#next">Path</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -304,7 +303,7 @@
   <div class="wrap" id="heroInner">
     <p class="eyebrow reveal">Data Engineering × AI</p>
     <h1 id="headline">I turn data into something people can <span class="grad">trust.</span></h1>
-    <p class="sub reveal d2">Ideally before anyone notices it was wrong. AI-powered DataOps: code written, reviewed and optimized with AI. Results checked by me.</p>
+    <p class="sub reveal d2">Ideally before anyone notices it was wrong.<br>AI-powered DataOps. Built fast, reviewed properly.</p>
     <div class="cta reveal d3">
       <a class="btn primary" href="#contact">Get in touch</a>
       <a class="btn outline" href="Ionut-Raveica-CV.pdf" download>Download CV</a>
@@ -323,12 +322,6 @@
     <p class="lead reveal right d1">The management side is why I ask what a number is for before I ask how to calculate it. Budgets, KPIs and decisions run on these reports, so <strong>I care whether the query runs, and even more whether the number means what the report claims it means.</strong></p>
     <p class="lead reveal right d2">Today I keep company-wide reporting running in Cegeka's internal data team, across on-premises SQL Server, Azure Data Factory and our move to Databricks. The title says Associate. Production incidents don't check titles.</p>
 
-    <div class="stats">
-      <div class="stat reveal zoom"><div class="num">6–8<small> h</small></div><div class="label">to map a migration cut-over estimated at a month of manual work</div></div>
-      <div class="stat reveal zoom d1"><div class="num"><span class="count" data-to="1000">0</span><small>+</small></div><div class="label">SQL objects analyzed with AI to decide what to retire on-premises</div></div>
-      <div class="stat reveal zoom d2"><div class="num">~1<small> h</small></div><div class="label">to build, with AI, the tool that automates the daily pipeline status check</div></div>
-      <div class="stat reveal zoom d3"><div class="num"><span class="count" data-to="97">0</span><small>%</small></div><div class="label">fewer queries stuck waiting on the central reporting server</div></div>
-    </div>
   </div>
 </section>
 
@@ -382,7 +375,7 @@
       <div class="st on"><h3>It starts with an idea.</h3><p>Usually somewhere around the third coffee.</p></div>
       <div class="st"><h3>AI builds it.</h3><p>It types faster than I do. I've made peace with that.</p></div>
       <div class="st"><h3>A human checks it.</h3><p>Because "it ran without errors" and "it's right" are not the same sentence.</p></div>
-      <div class="st"><h3>Then it ships.</h3><p>And nobody notices. That's the whole point.</p></div>
+      <div class="st"><h3>Then it ships.</h3><p>No drama, no 3 a.m. calls. Well, fewer.</p></div>
     </div>
     <svg id="wsSvg" viewBox="0 0 820 120" role="img" aria-label="A line draws from an idea through four steps, each step gets checked, then the line lights up.">
       <path class="base" d="M30 60 C 150 60, 190 30, 300 40 S 470 90, 560 70 S 720 40, 790 60" fill="none" stroke-width="2"/>
@@ -397,21 +390,23 @@
 <section class="hscroll" id="how">
   <div class="sticky">
     <div class="wrap intro">
-      <p class="kicker">How I work</p>
-      <h2>Five steps. Usually in that order.</h2>
+      <p class="kicker">When something breaks</p>
+      <h2>Five steps. Usually in that order.</h2>
+      <p class="lead">Pipelines fail. What matters is how fast you find out, and whether it happens twice.</p>
+
     </div>
     <div class="track" id="track">
       <div class="panel"><div class="n">01</div><div><h3>Notice</h3><p>Monitoring, failure tickets and a morning status that already knows what broke overnight.</p></div></div>
       <div class="panel"><div class="n">02</div><div><h3>Trace</h3><p>Follow the data from source to report. "It failed" is where I start, not where I stop.</p></div></div>
       <div class="panel"><div class="n">03</div><div><h3>Fix at the source</h3><p>Recover missing data and fix the cause, not the symptom. Undocumented logic included.</p></div></div>
       <div class="panel"><div class="n">04</div><div><h3>Prove it</h3><p>Before and after, in numbers: runtime, waits, cost, rows. If it can't be measured, it isn't done.</p></div></div>
-      <div class="panel dark"><div class="n">05</div><div><h3>Automate it</h3><p>Turn the fix into a system, so nobody has to do it by hand again. AI writes, reviews and optimizes the code; I validate the result.</p></div></div>
+      <div class="panel dark"><div class="n">05</div><div><h3>Automate it</h3><p>Turn the fix into a system, so nobody has to do it by hand again. Including me.</p></div></div>
     </div>
     <div class="hbar"><span id="hbar"></span></div>
   </div>
 </section>
 
-<section class="alt" id="work">
+<section id="work">
   <div class="wrap">
     <p class="kicker reveal">What I do</p>
     <h2 class="reveal">Keep the data flowing. Find out why when it doesn't.</h2>
@@ -423,8 +418,8 @@
       </div>
       <div class="card reveal right">
         <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
-        <h3>Find the real cause</h3>
-        <p>I trace data from source to report, reverse-engineer logic nobody documented and recover what went missing.</p>
+        <h3>Move to the cloud, carefully</h3>
+        <p>I review what moves to Databricks against the warehouse it replaces, and work out what can be safely retired on-premises.</p>
       </div>
       <div class="card reveal left">
         <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
@@ -433,38 +428,38 @@
       </div>
       <div class="card reveal right">
         <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></div>
-        <h3>Deliver with AI</h3>
-        <p>GitHub Copilot and Claude Code write the code, and I use them to review and optimize it. Then I check what matters: correct data, on time, at a cost that makes sense.</p>
+        <h3>Deliver data people use</h3>
+        <p>Reports and datasets in Power BI, SSAS and SSRS for finance, HR, sales and IT, shipped through Git and Azure DevOps.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="quote">
+<section class="alt quote">
   <div class="wrap">
     <blockquote id="quote">The best data pipeline is the one nobody talks about. <span class="soft">Fast, reliable and boring in the best possible way.</span></blockquote>
   </div>
 </section>
 
 
-<section class="alt" id="toolbox">
+<section id="toolbox">
   <div class="wrap">
     <p class="kicker reveal">Toolbox</p>
     <h2 class="reveal">Tools change. Judgment doesn't.</h2>
   </div>
   <div class="marquee"><div class="mtrack" data-dup>
-    <span class="chip hl">Azure Data Factory</span><span class="chip">SSIS</span><span class="chip hl">SQL Server · T-SQL</span><span class="chip">Control-M</span><span class="chip">SQL Server Agent</span><span class="chip hl">AI-assisted development</span><span class="chip">Databricks</span><span class="chip">Azure DevOps · CI/CD</span><span class="chip">Git</span>
+    <span class="chip hl">Azure Data Factory</span><span class="chip">SSIS</span><span class="chip hl">SQL Server · T-SQL</span><span class="chip">Control-M</span><span class="chip">SQL Server Agent</span><span class="chip hl">AI-assisted development</span><span class="chip">Databricks (migration)</span><span class="chip">Azure DevOps · CI/CD</span><span class="chip">Git</span>
   </div></div>
   <div class="marquee rev"><div class="mtrack" data-dup>
-    <span class="chip">Power BI</span><span class="chip">SSAS</span><span class="chip">SSRS</span><span class="chip hl">GitHub Copilot</span><span class="chip hl">Claude Code</span><span class="chip">Python (AI-assisted)</span><span class="chip">PowerShell</span><span class="chip">Jira</span><span class="chip">Confluence</span><span class="chip hl">AI-powered DataOps</span>
+    <span class="chip">Power BI</span><span class="chip">SSAS</span><span class="chip">SSRS</span><span class="chip hl">GitHub Copilot</span><span class="chip hl">Claude Code</span><span class="chip">Python (AI-assisted)</span><span class="chip">PowerShell</span><span class="chip">Jira</span><span class="chip">Confluence</span>
   </div></div>
 </section>
 
-<section id="next">
+<section class="alt" id="next">
   <div class="wrap">
-    <p class="kicker reveal">Next</p>
-    <h2 class="reveal">Intelligent data systems that deliver without anyone chasing them.</h2>
-    <p class="lead reveal">Where AI and solid engineering work together: pipelines that monitor themselves, investigate their own failures and give the business the data it needs, when it needs it.</p>
+    <p class="kicker reveal">The path</p>
+    <h2 class="reveal">From SQL in high school to data systems that look after themselves.</h2>
+    <p class="lead reveal">Next stop: pipelines that monitor themselves, investigate their own failures and give the business the data it needs, when it needs it. Built with AI, checked by a human.</p>
     <div class="path" id="path">
       <div class="fill" id="pathFill"></div>
       <div class="step"><p class="when">2014 – 2018</p><h3>Mathematics &amp; Computer Science</h3><p>"Grigore C. Moisil" High School, Iași, intensive informatics. First SQL, Oracle certificate.</p></div>
@@ -476,7 +471,7 @@
   </div>
 </section>
 
-<section class="alt contact" id="contact">
+<section class="contact" id="contact">
   <div class="wrap">
     <p class="kicker reveal">Contact</p>
     <h2 class="reveal zoom">Let's talk data. Or drums.</h2>
