@@ -276,7 +276,7 @@
     #chapterPill { top: auto; left: auto; right: 14px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateY(8px); padding: 7px 12px 7px 9px; font-size: 12.5px; }
     #chapterPill.show { transform: none; }
     #chapterPill svg { width: 18px; height: 18px; }
-    section.ws .stick { height: 100vh; height: 100svh; align-items: center; padding-top: 52px; }
+    section.ws .stick { height: auto; top: max(64px, calc(50vh - 200px)); top: max(64px, calc(50svh - 200px)); padding: 0 0 24px; align-items: start; }
     section.night .stick { height: 100vh; height: 100svh; }
     section.ws .inner { gap: 18px; }
     section.ws .steps { height: 112px; }
@@ -422,7 +422,7 @@
       radial-gradient(1px 1px at 8% 44%, #fff, transparent), radial-gradient(1.3px 1.3px at 55% 40%, #fff, transparent), radial-gradient(1px 1px at 35% 52%, #fff, transparent); }
   .night .moon { position: absolute; top: 7%; right: 24%; width: 46px; height: 46px; border-radius: 50%; box-shadow: inset -13px 7px 0 0 #f3efe3; pointer-events: none; }
   .night .sun { position: absolute; left: 44%; bottom: -96px; width: 88px; height: 88px; border-radius: 50%; background: #f6c77d; opacity: .9; box-shadow: 0 0 60px 10px rgba(246,199,125,.35); pointer-events: none; }
-  @media (max-width: 899px) { .night .moon { top: 9%; right: 9%; width: 36px; height: 36px; box-shadow: inset -10px 5px 0 0 #f3efe3; } .night .sun { left: auto; right: 12%; width: 70px; height: 70px; } }
+  @media (max-width: 899px) { .night .moon { top: 64%; right: 12%; width: 34px; height: 34px; box-shadow: inset -10px 5px 0 0 #f3efe3; } .night .sun { left: auto; right: 12%; width: 70px; height: 70px; } }
 
   .night .inner { position: relative; height: 100%; max-width: 1040px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 1fr; align-content: center; gap: 24px; }
   @media (min-width: 900px) { .night .inner { grid-template-columns: 1fr 1fr; align-items: center; gap: 56px; } }
@@ -664,12 +664,13 @@
           <line class="scan" id="wsScan" x1="0" y1="40" x2="0" y2="320" opacity="0"/>
         </g>
         <g class="card" id="wsCard" opacity="0">
-          <rect class="bg" x="130" y="120" width="260" height="120" rx="22"/>
-          <text x="156" y="160" fill="var(--muted)" font-size="13" font-weight="600">DAILY REPORT</text>
-          <text x="156" y="196" fill="var(--text)" font-size="26" font-weight="700">07:00 · on time</text>
-          <circle cx="352" cy="148" r="14" fill="var(--good)"/>
-          <path d="M345 148 l5 5 l9 -10" fill="none" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="156" y="222" fill="var(--muted)" font-size="13">Numbers match the source. Nobody had to ask.</text>
+          <rect class="bg" x="120" y="104" width="280" height="148" rx="22"/>
+          <text x="146" y="144" fill="var(--muted)" font-size="13" font-weight="600">DAILY REPORT</text>
+          <text x="146" y="180" fill="var(--text)" font-size="26" font-weight="700">07:00 · on time</text>
+          <circle cx="368" cy="138" r="14" fill="var(--good)"/>
+          <path d="M361 138 l5 5 l9 -10" fill="none" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="146" y="208" fill="var(--muted)" font-size="13">Numbers match the source.</text>
+          <text x="146" y="228" fill="var(--muted)" font-size="13">Nobody had to ask.</text>
         </g>
       </svg>
     </div>
