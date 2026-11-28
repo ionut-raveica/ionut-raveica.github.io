@@ -544,6 +544,17 @@
   .receipt h3 { font-size: 21px; font-weight: 700; letter-spacing: -.02em; }
   .receipt p { margin-top: 8px; color: var(--muted); font-size: 16px; }
   .receipt .aside { margin-top: 10px; font-size: 14px; font-style: italic; }
+  .tl { margin-top: 18px; display: grid; grid-template-columns: 52px minmax(0, 1fr) 62px; gap: 10px 12px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tl em { font-style: normal; font-weight: 600; color: var(--text); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tl .bar { position: relative; height: 14px; border-radius: 7px; background: color-mix(in srgb, var(--line) 55%, transparent); overflow: hidden; }
+  .tl .bar i { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 7px; transition: width 1.4s cubic-bezier(.2,.7,.2,1) .2s; }
+  .tl .b4 { background: var(--bad); }
+  .tl .af { background: var(--good); }
+  .receipt.in .tl .b4 { width: 100%; }
+  .receipt.in .tl .af { width: 79%; transition-delay: .8s; }
+  .tl .bar b { position: absolute; top: 0; bottom: 0; left: 79%; right: 0; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--good) 40%, transparent) 0 4px, transparent 4px 8px); opacity: 0; transition: opacity .6s 2s; }
+  .receipt.in .tl .bar b { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .tl .bar i, .tl .bar b { transition: none; } }
 
   /* Marquee */
   .marquee { overflow: hidden; margin-top: 44px; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
@@ -659,9 +670,22 @@
 <section class="alt" id="receipts">
   <div class="wrap">
     <p class="kicker reveal">Receipts</p>
-    <h2 class="reveal">Two more, for the skeptics.</h2>
+    <h2 class="reveal">Three more, for the skeptics.</h2>
+    <p class="lead reveal">Same tools, same systems. AI just helps me make them better.</p>
     <div class="receipts">
       <div class="receipt reveal left">
+        <div class="big">4–6 h</div>
+        <div>
+          <h3>Hours back on a 24‑hour legacy flow</h3>
+          <p>Several on-prem flows and stored procedures, sped up with AI. The biggest win: a 24‑hour legacy SSIS flow, now 4–6 hours shorter.</p>
+          <div class="tl" role="img" aria-label="Before: 24 hours. After: 18 to 20 hours.">
+            <span>Before</span><div class="bar"><i class="b4"></i></div><em>24 h</em>
+            <span>After</span><div class="bar"><i class="af"></i><b></b></div><em>18–20 h</em>
+          </div>
+          <p class="aside">Same SSIS, same SQL Server. Less waiting for the same answers.</p>
+        </div>
+      </div>
+      <div class="receipt reveal right">
         <div class="big">~1 hour</div>
         <div>
           <h3>Automated the morning pipeline check</h3>
@@ -676,7 +700,7 @@
           <p class="term-cap">Example output. Names changed to protect the innocent pipelines.</p>
         </div>
       </div>
-      <div class="receipt reveal right">
+      <div class="receipt reveal left">
         <div class="big">−97%</div>
         <div>
           <h3>Calmed down the central reporting server</h3>
@@ -698,7 +722,7 @@
         <h2 class="sr-only">How I build something new, in four steps</h2>
         <div class="steps" id="wsSteps">
           <div class="st on"><h3>It starts with an idea.</h3><p>Usually somewhere around the third coffee.</p></div>
-          <div class="st"><h3>AI builds it.</h3><p>It types faster than I do. I've made peace with that.</p></div>
+          <div class="st"><h3>AI builds it.</h3><p>Code, tests and a first review. Faster than me, often better. I've made peace with that.</p></div>
           <div class="st"><h3>Then I check it.</h3><p>Because "it ran without errors" and "it's right" are not the same sentence.</p></div>
           <div class="st"><h3>Then it ships.</h3><p>No drama, no 3 a.m. calls. Well, fewer.</p></div>
         </div>
@@ -849,7 +873,7 @@
   <div class="wrap">
     <p class="kicker reveal">Toolbox</p>
     <h2 class="reveal">Tools change. Judgment adapts.</h2>
-    <p class="lead reveal">I pick the tool the job needs, not the one I already know. With AI, learning a new one takes days. My judgment moves with it: what to trust, what to check, and when to say “not yet”.</p>
+    <p class="lead reveal">I pick the tool the job needs, not the one I already know. With AI, getting productive with a new one is faster than ever. My judgment adapts with it: what to trust, what's missing, what to check, and when to say “not yet”.</p>
   </div>
   <div class="marquee"><div class="mtrack" data-dup>
     <span class="chip hl">Azure Data Factory</span><span class="chip">SSIS</span><span class="chip hl">SQL Server · T-SQL</span><span class="chip">Control-M</span><span class="chip">SQL Server Agent</span><span class="chip hl">AI-assisted development</span><span class="chip">Databricks (migration)</span><span class="chip">Azure DevOps · CI/CD</span><span class="chip">Git</span>
@@ -924,7 +948,7 @@
 <button type="button" id="etlChip" aria-label="Show the ETL run about me again">✓ ETL run: about me</button>
 <div id="toast" role="status" aria-live="polite"></div>
 <footer>
-  <div class="wrap">© <span id="y">2026</span> Ionuț Raveica · Romania<div class="egg-hint">There's an easter egg. Three, actually. Tip: ask for a <svg class="mug inline-mug" viewBox="0 0 24 24"><path d="M5 10 h11 v5 a5 5 0 0 1 -5 5 h-1 a5 5 0 0 1 -5 -5 z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 11.5 h1.6 a2.4 2.4 0 0 1 0 4.8 h-1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="st" d="M8.5 7 q-1 -1.5 0 -3" fill="none" stroke-width="1.5" stroke-linecap="round"/><path class="st s2" d="M11 7 q-1 -1.5 0 -3" fill="none" stroke-width="1.5" stroke-linecap="round"/><path class="st s3" d="M13.5 7 q-1 -1.5 0 -3" fill="none" stroke-width="1.5" stroke-linecap="round"/></svg>, and pet the cat after you read about me.</div></div>
+  <div class="wrap">© <span id="y">2026</span> Ionuț Raveica · Romania · Built in one day with Claude Code, checked by a human<div class="egg-hint">There's an easter egg. Three, actually. Tip: ask for a <svg class="mug inline-mug" viewBox="0 0 24 24"><path d="M5 10 h11 v5 a5 5 0 0 1 -5 5 h-1 a5 5 0 0 1 -5 -5 z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 11.5 h1.6 a2.4 2.4 0 0 1 0 4.8 h-1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="st" d="M8.5 7 q-1 -1.5 0 -3" fill="none" stroke-width="1.5" stroke-linecap="round"/><path class="st s2" d="M11 7 q-1 -1.5 0 -3" fill="none" stroke-width="1.5" stroke-linecap="round"/><path class="st s3" d="M13.5 7 q-1 -1.5 0 -3" fill="none" stroke-width="1.5" stroke-linecap="round"/></svg>, and pet the cat after you read about me.</div></div>
 </footer>
 
 <script>
