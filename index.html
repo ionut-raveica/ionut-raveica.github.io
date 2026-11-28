@@ -402,7 +402,14 @@
   .ws .flow { fill: var(--accent); }
   .ws .scan { stroke: var(--good); stroke-width: 2; }
   .ws .card rect.bg { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
-  .ws .card text { font-family: Inter, -apple-system, sans-serif; }
+  .ws .card text, .ws #wsPeople text { font-family: Inter, -apple-system, sans-serif; }
+  .ws #wsPeople .pl { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ws #wsPeople circle.pl { fill: var(--card); }
+  .ws #wsPeople .pe { fill: var(--text); }
+  .ws #wsPeople .pm { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ws #wsPeople .ps { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-linecap: round; animation: steam 2.6s ease-in-out infinite; }
+  .ws #wsPeople .pp:nth-of-type(2) .ps { animation-delay: .9s; } .ws #wsPeople .pp:nth-of-type(3) .ps { animation-delay: 1.7s; }
+
   @media (prefers-reduced-motion: reduce) {
     .ws { height: auto; padding: 110px 0; }
     .ws .stick { position: static; height: auto; }
@@ -631,7 +638,7 @@
         </div>
         <div class="dots" id="wsDots"><i class="on"></i><i></i><i></i><i></i></div>
       </div>
-      <svg class="stage" id="wsStage" viewBox="0 30 520 300" role="img" aria-label="A rough sketch turns into a clean data pipeline built by AI, a check passes over every part, and a daily report ships on time.">
+      <svg class="stage" id="wsStage" viewBox="0 30 520 300" role="img" aria-label="A rough sketch turns into a clean data pipeline built by AI, a check passes over every part, and a daily report ships on time and the people who use it enjoy their coffee.">
         <g id="wsSketch">
           <path class="sk" pathLength="1" d="M28 92 q52 -10 104 4 q4 26 -3 52 q-50 6 -100 -2 q-6 -27 -1 -54"/>
           <path class="sk" pathLength="1" d="M30 222 q50 -8 102 2 q3 24 -2 50 q-52 5 -101 -3 q-3 -24 1 -49"/>
@@ -664,13 +671,46 @@
           <line class="scan" id="wsScan" x1="0" y1="40" x2="0" y2="320" opacity="0"/>
         </g>
         <g class="card" id="wsCard" opacity="0">
-          <rect class="bg" x="120" y="104" width="280" height="148" rx="22"/>
-          <text x="146" y="144" fill="var(--muted)" font-size="13" font-weight="600">DAILY REPORT</text>
-          <text x="146" y="180" fill="var(--text)" font-size="26" font-weight="700">07:00 · on time</text>
-          <circle cx="368" cy="138" r="14" fill="var(--good)"/>
-          <path d="M361 138 l5 5 l9 -10" fill="none" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="146" y="208" fill="var(--muted)" font-size="13">Numbers match the source.</text>
-          <text x="146" y="228" fill="var(--muted)" font-size="13">Nobody had to ask.</text>
+          <rect class="bg" x="120" y="84" width="280" height="148" rx="22"/>
+          <text x="146" y="124" fill="var(--muted)" font-size="13" font-weight="600">DAILY REPORT</text>
+          <text x="146" y="160" fill="var(--text)" font-size="26" font-weight="700">07:00 · on time</text>
+          <circle cx="368" cy="118" r="14" fill="var(--good)"/>
+          <path d="M361 118 l5 5 l9 -10" fill="none" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="146" y="188" fill="var(--muted)" font-size="13">Numbers match the source.</text>
+          <text x="146" y="208" fill="var(--muted)" font-size="13">Nobody had to ask.</text>
+        </g>
+        <g id="wsPeople" opacity="0">
+          <g class="pp" transform="translate(170 0) rotate(-3 0 300)">
+            <circle cx="0" cy="266" r="13" class="pl"/>
+            <circle cx="-4.5" cy="264" r="1.6" class="pe"/><circle cx="4.5" cy="264" r="1.6" class="pe"/>
+            <path d="M-5 270 q5 5 10 0" class="pl" stroke-width="1.8"/>
+            <path d="M-16 312 q0 -24 16 -28 q16 4 16 28" class="pl"/>
+            <path d="M9 300 q6 -1 9 -5" class="pl" stroke-width="1.8"/>
+            <path d="M18 289 h12 v7 a5 5 0 0 1 -5 5 h-2 a5 5 0 0 1 -5 -5 z" class="pm"/>
+            <path d="M30 291 h2 a2.5 2.5 0 0 1 0 5 h-2" class="pm"/>
+            <path d="M21 285 q-2 -3 0 -6 M26 285 q-2 -3 0 -6" class="ps"/>
+          </g>
+          <g class="pp" transform="translate(254 0) rotate(0 0 300)">
+            <circle cx="0" cy="266" r="13" class="pl"/>
+            <circle cx="-4.5" cy="264" r="1.6" class="pe"/><circle cx="4.5" cy="264" r="1.6" class="pe"/>
+            <path d="M-5 270 q5 5 10 0" class="pl" stroke-width="1.8"/>
+            <path d="M-16 312 q0 -24 16 -28 q16 4 16 28" class="pl"/>
+            <path d="M9 300 q6 -1 9 -5" class="pl" stroke-width="1.8"/>
+            <path d="M18 289 h12 v7 a5 5 0 0 1 -5 5 h-2 a5 5 0 0 1 -5 -5 z" class="pm"/>
+            <path d="M30 291 h2 a2.5 2.5 0 0 1 0 5 h-2" class="pm"/>
+            <path d="M21 285 q-2 -3 0 -6 M26 285 q-2 -3 0 -6" class="ps"/>
+          </g>
+          <g class="pp" transform="translate(338 0) rotate(3 0 300)">
+            <circle cx="0" cy="266" r="13" class="pl"/>
+            <circle cx="-4.5" cy="264" r="1.6" class="pe"/><circle cx="4.5" cy="264" r="1.6" class="pe"/>
+            <path d="M-5 270 q5 5 10 0" class="pl" stroke-width="1.8"/>
+            <path d="M-16 312 q0 -24 16 -28 q16 4 16 28" class="pl"/>
+            <path d="M9 300 q6 -1 9 -5" class="pl" stroke-width="1.8"/>
+            <path d="M18 289 h12 v7 a5 5 0 0 1 -5 5 h-2 a5 5 0 0 1 -5 -5 z" class="pm"/>
+            <path d="M30 291 h2 a2.5 2.5 0 0 1 0 5 h-2" class="pm"/>
+            <path d="M21 285 q-2 -3 0 -6 M26 285 q-2 -3 0 -6" class="ps"/>
+          </g>
+          <text x="260" y="328" text-anchor="middle" font-size="11.5" fill="var(--muted)">Received. Coffee, in peace.</text>
         </g>
       </svg>
     </div>
@@ -871,7 +911,7 @@ window.__onScroll = [];
     const steps = [...document.querySelectorAll('#wsSteps .st')], dots = [...document.querySelectorAll('#wsDots i')];
     const sketch = document.getElementById('wsSketch'), sk = [...sketch.querySelectorAll('.sk')];
     const built = document.getElementById('wsBuilt'), lines = [...built.querySelectorAll('.ln')], boxes = [...built.querySelectorAll('.bx')];
-    const scan = document.getElementById('wsScan'), card = document.getElementById('wsCard'), flowG = document.getElementById('wsFlow');
+    const scan = document.getElementById('wsScan'), card = document.getElementById('wsCard'), flowG = document.getElementById('wsFlow'), people = document.getElementById('wsPeople');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const clamp = v => Math.max(0, Math.min(1, v));
     const seg = (p, a, b) => clamp((p - a) / (b - a));
@@ -920,6 +960,8 @@ window.__onScroll = [];
       built.style.transform = `scale(${1 - 0.08 * t4})`; built.style.transformOrigin = '260px 180px';
       card.setAttribute('opacity', t4);
       card.style.transform = `translateY(${(1 - t4) * 16}px)`;
+      const t5 = reduce ? 1 : clamp((t4 - 0.45) / 0.55);
+      people.setAttribute('opacity', t5); people.style.transform = `translateY(${(1 - t5) * 12}px)`;
     }
 
     // data dots flowing along the lines while the system is built and running
