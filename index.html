@@ -288,6 +288,10 @@
     #chapterPill { top: 62px; bottom: auto; right: auto; left: 50%; transform: translate(-50%, -6px); padding: 6px 12px 6px 8px; font-size: 12px; }
     #chapterPill.show { transform: translate(-50%, 0); }
     #chapterPill svg { width: 18px; height: 18px; }
+    .ws .inner { gap: 6px; }
+    .ws .steps { height: 150px; }
+    .ws .dots { margin-top: 4px; }
+    .ws .stage { max-height: 48vh; }
   }
 
   /* ---- Extras ---- */
@@ -392,7 +396,10 @@
     background-image: radial-gradient(1.2px 1.2px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 28% 32%, #fff, transparent), radial-gradient(1.4px 1.4px at 44% 12%, #fff, transparent),
       radial-gradient(1px 1px at 63% 26%, #fff, transparent), radial-gradient(1.2px 1.2px at 78% 14%, #fff, transparent), radial-gradient(1px 1px at 88% 36%, #fff, transparent),
       radial-gradient(1px 1px at 8% 44%, #fff, transparent), radial-gradient(1.3px 1.3px at 55% 40%, #fff, transparent), radial-gradient(1px 1px at 35% 52%, #fff, transparent); }
-  .night .sky { position: absolute; inset: 0; pointer-events: none; }
+  .night .moon { position: absolute; top: 7%; right: 24%; width: 46px; height: 46px; border-radius: 50%; box-shadow: inset -13px 7px 0 0 #f3efe3; pointer-events: none; }
+  .night .sun { position: absolute; left: 44%; bottom: -96px; width: 88px; height: 88px; border-radius: 50%; background: #f6c77d; opacity: .9; box-shadow: 0 0 60px 10px rgba(246,199,125,.35); pointer-events: none; }
+  @media (max-width: 899px) { .night .moon { top: 9%; right: 9%; width: 36px; height: 36px; box-shadow: inset -10px 5px 0 0 #f3efe3; } .night .sun { left: auto; right: 12%; width: 70px; height: 70px; } }
+
   .night .inner { position: relative; height: 100%; max-width: 1040px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 1fr; align-content: center; gap: 24px; }
   @media (min-width: 900px) { .night .inner { grid-template-columns: 1fr 1fr; align-items: center; gap: 56px; } }
   .night .kicker { color: #e3c493; }
@@ -414,7 +421,7 @@
     .night { height: auto; }
     .night .stick { position: static; height: auto; padding: 100px 0; background: linear-gradient(to bottom, #1d2a44, #6b4a3a); }
     .note-i { opacity: 1; transform: none; }
-    .night .sky, .night .stars { display: none; }
+    .night .moon, .night .sun, .night .stars { display: none; }
   }
 
   /* Cards */
@@ -648,10 +655,8 @@
 <section class="night" id="how">
   <div class="stick" id="nightStick">
     <div class="stars" id="stars"></div>
-    <svg class="sky" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <path id="moon" d="M720 30 a24 24 0 1 0 0 48 a30 30 0 0 1 0 -48 z" fill="#f3efe3"/>
-      <circle id="sun" cx="420" cy="690" r="40" fill="#f6c77d" opacity=".9"/>
-    </svg>
+    <div class="moon" id="moon" aria-hidden="true"></div>
+    <div class="sun" id="sun" aria-hidden="true"></div>
     <div class="inner">
       <div>
         <p class="kicker">When something breaks</p>
@@ -993,8 +998,9 @@
       const dawn = clamp((m - 300) / 210);
       const top = hex(mix(NIGHT_T, DAWN_T, dawn)), bot = hex(mix(NIGHT_B, DAWN_B, dawn));
       if (!reduce) { sec.style.setProperty('--sky-top', top); sec.style.setProperty('--sky-bot', bot); }
-      moon.setAttribute('transform', `translate(0 ${dawn * 300})`); moon.setAttribute('opacity', 1 - dawn);
-      sun.setAttribute('cy', 690 - dawn * 155);
+      moon.style.transform = `translateY(${dawn * (innerWidth < 900 ? 30 : 140)}px)`; moon.style.opacity = Math.max(0, 1 - dawn * 1.6);
+      const rise = innerWidth < 900 ? innerHeight * 0.13 + 96 : innerHeight * 0.16 + 96;
+      sun.style.transform = `translateY(${-dawn * rise}px)`;
       stars.style.opacity = 1 - dawn;
     }
     addEventListener('scroll', update, { passive: true });
