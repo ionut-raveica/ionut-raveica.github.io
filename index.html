@@ -163,36 +163,39 @@
   .chart-note { margin-top: 12px; font-size: 14px; color: var(--muted); }
 
 
-  /* Workshop: scroll-driven story */
-  .ws { height: 340vh; position: relative; background: var(--bg); padding: 0; }
-  .ws .stick { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; overflow: hidden; padding: 0 24px; }
-  .ws .kicker { margin-bottom: 26px; }
-  .ws .steps { position: relative; width: 100%; max-width: 900px; height: clamp(150px, 22vw, 210px); }
-  .ws .st { position: absolute; inset: 0; opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
-  .ws .st.on { opacity: 1; transform: none; }
-  .ws .st h3 { font-size: clamp(40px, 7vw, 84px); line-height: 1.04; font-weight: 700; letter-spacing: -.04em; }
-  .ws .st p { margin-top: 16px; font-size: clamp(17px, 2vw, 21px); color: var(--muted); letter-spacing: -.01em; }
-  .ws svg { width: min(820px, 92vw); height: auto; margin-top: 34px; overflow: visible; }
-  .ws .base { stroke: var(--line); }
-  .ws .draw { stroke: var(--accent); transition: filter .6s; }
-  .ws svg.shipped .draw { filter: drop-shadow(0 0 6px var(--accent)); }
-  .ws .node { fill: var(--bg); stroke: var(--line); stroke-width: 2; transition: stroke .4s, fill .4s; }
-  .ws .node.on { stroke: var(--accent); }
-  .ws .node.ok { fill: var(--good); stroke: var(--good); }
-  .ws .tick { stroke: var(--bg); stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .3s; }
-  .ws .tick.ok { opacity: 1; }
-  .ws .idea { fill: var(--accent); transform-box: fill-box; transform-origin: center; animation: ideaPulse 1.8s ease-in-out infinite; }
-  @keyframes ideaPulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: .75; } }
-  .ws .dots { display: flex; gap: 8px; margin-top: 34px; }
+  /* Workshop: from sketch to system (scroll-scrubbed) */
+  .ws { height: 420vh; position: relative; background: var(--bg); padding: 0; }
+  .ws .stick { position: sticky; top: 0; height: 100vh; display: grid; align-items: center; overflow: hidden; }
+  .ws .inner { max-width: 1040px; margin: 0 auto; padding: 0 24px; width: 100%; display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+  @media (min-width: 900px) { .ws .inner { grid-template-columns: 0.9fr 1.1fr; gap: 48px; } }
+  .ws .steps { position: relative; height: clamp(210px, 30vh, 280px); }
+  .ws .st { position: absolute; inset: 0; opacity: 0; transform: translateY(-10px); transition: opacity .25s ease, transform .25s ease; }
+  .ws .st.on { opacity: 1; transform: none; transition: opacity .45s ease .2s, transform .55s cubic-bezier(.2,.7,.2,1) .2s; }
+  .ws .st h3 { font-size: clamp(36px, 5.2vw, 64px); line-height: 1.04; font-weight: 700; letter-spacing: -.04em; }
+  .ws .st p { margin-top: 14px; font-size: clamp(17px, 1.8vw, 20px); color: var(--muted); letter-spacing: -.01em; max-width: 440px; }
+  .ws .dots { display: flex; gap: 8px; margin-top: 18px; }
   .ws .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); transition: background .4s, transform .4s; }
   .ws .dots i.on { background: var(--text); transform: scale(1.25); }
+  .ws .stage { width: 100%; height: auto; max-height: 56vh; overflow: visible; }
+  .ws .sk { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+  .ws .ln { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 1; }
+  .ws .ln.ok { stroke: var(--good); }
+  .ws .bx rect { fill: var(--card); stroke: var(--line); stroke-width: 1.5; transition: stroke .35s; }
+  .ws .bx text { fill: var(--text); font: 600 14px Inter, -apple-system, sans-serif; }
+  .ws .bx text.sm { fill: var(--muted); font-weight: 500; font-size: 11.5px; }
+  .ws .bx .tk { fill: none; stroke: var(--good); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .3s; }
+  .ws .bx.ok rect { stroke: var(--good); }
+  .ws .bx.ok .tk { opacity: 1; }
+  .ws .flow { fill: var(--accent); }
+  .ws .scan { stroke: var(--good); stroke-width: 2; }
+  .ws .card rect.bg { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+  .ws .card text { font-family: Inter, -apple-system, sans-serif; }
   @media (prefers-reduced-motion: reduce) {
     .ws { height: auto; padding: 110px 0; }
     .ws .stick { position: static; height: auto; }
-    .ws .steps { height: auto; display: grid; gap: 34px; }
+    .ws .steps { height: auto; display: grid; gap: 26px; }
     .ws .st { position: static; opacity: 1; transform: none; }
     .ws .dots { display: none; }
-    .ws .idea { animation: none; }
   }
 
   /* Horizontal scroll */
@@ -370,20 +373,51 @@
 
 <section class="ws" id="workshop">
   <div class="stick">
-    <p class="kicker">When I build something new</p>
-    <div class="steps" id="wsSteps">
-      <div class="st on"><h3>It starts with an idea.</h3><p>Usually somewhere around the third coffee.</p></div>
-      <div class="st"><h3>AI builds it.</h3><p>It types faster than I do. I've made peace with that.</p></div>
-      <div class="st"><h3>A human checks it.</h3><p>Because "it ran without errors" and "it's right" are not the same sentence.</p></div>
-      <div class="st"><h3>Then it ships.</h3><p>No drama, no 3 a.m. calls. Well, fewer.</p></div>
+    <div class="inner">
+      <div>
+        <p class="kicker">When I build something new</p>
+        <div class="steps" id="wsSteps">
+          <div class="st on"><h3>It starts with an idea.</h3><p>Usually somewhere around the third coffee.</p></div>
+          <div class="st"><h3>AI builds it.</h3><p>It types faster than I do. I've made peace with that.</p></div>
+          <div class="st"><h3>A human checks it.</h3><p>Because "it ran without errors" and "it's right" are not the same sentence.</p></div>
+          <div class="st"><h3>Then it ships.</h3><p>No drama, no 3 a.m. calls. Well, fewer.</p></div>
+        </div>
+        <div class="dots" id="wsDots"><i class="on"></i><i></i><i></i><i></i></div>
+      </div>
+      <svg class="stage" id="wsStage" viewBox="0 0 520 360" role="img" aria-label="A rough sketch turns into a clean data pipeline built by AI, a check passes over every part, and a daily report ships on time.">
+        <g id="wsSketch">
+          <path class="sk" pathLength="1" d="M28 92 q52 -10 104 4 q4 26 -3 52 q-50 6 -100 -2 q-6 -27 -1 -54"/>
+          <path class="sk" pathLength="1" d="M30 222 q50 -8 102 2 q3 24 -2 50 q-52 5 -101 -3 q-3 -24 1 -49"/>
+          <path class="sk" pathLength="1" d="M136 122 q40 6 60 40 q12 22 46 22"/>
+          <path class="sk" pathLength="1" d="M134 246 q44 -4 66 -40 q14 -20 42 -22"/>
+          <path class="sk" pathLength="1" d="M246 150 q60 -12 118 2 q6 34 -2 70 q-58 8 -116 -4 q-6 -34 0 -68"/>
+          <path class="sk" pathLength="1" d="M366 186 q40 -6 70 4 l-8 -10 m8 10 l-10 7"/>
+          <path class="sk" pathLength="1" d="M446 160 q30 -4 56 2 q2 22 -2 46 q-28 4 -56 -2 q-2 -22 2 -46"/>
+          <path class="sk" pathLength="1" d="M262 300 q20 -12 36 0 q16 12 30 -2"/>
+        </g>
+        <g id="wsBuilt">
+          <path class="ln" pathLength="1" d="M152 90 C 196 90, 196 168, 222 168"/>
+          <path class="ln" pathLength="1" d="M152 180 C 186 180, 196 180, 222 180"/>
+          <path class="ln" pathLength="1" d="M152 270 C 196 270, 196 192, 222 192"/>
+          <path class="ln" pathLength="1" d="M342 180 C 360 180, 370 180, 384 180"/>
+          <g class="bx" data-cx="86"><rect x="20" y="62" width="132" height="56" rx="14"/><text x="34" y="88">SQL Server</text><text class="sm" x="34" y="106">source</text><path class="tk" d="M126 86 l5 5 l9 -10"/></g>
+          <g class="bx" data-cx="86"><rect x="20" y="152" width="132" height="56" rx="14"/><text x="34" y="178">Cloud apps</text><text class="sm" x="34" y="196">source</text><path class="tk" d="M126 176 l5 5 l9 -10"/></g>
+          <g class="bx" data-cx="86"><rect x="20" y="242" width="132" height="56" rx="14"/><text x="34" y="268">Files</text><text class="sm" x="34" y="286">source</text><path class="tk" d="M126 266 l5 5 l9 -10"/></g>
+          <g class="bx" data-cx="282"><rect x="222" y="130" width="120" height="100" rx="18"/><text x="240" y="170">Pipeline</text><text class="sm" x="240" y="190">clean · join · load</text><path class="tk" d="M316 150 l5 5 l9 -10"/></g>
+          <g class="bx" data-cx="448"><rect x="384" y="150" width="128" height="60" rx="14"/><text x="398" y="177">Report</text><text class="sm" x="398" y="196">for the business</text><path class="tk" d="M486 172 l5 5 l9 -10"/></g>
+          <g id="wsFlow"></g>
+          <line class="scan" id="wsScan" x1="0" y1="40" x2="0" y2="320" opacity="0"/>
+        </g>
+        <g class="card" id="wsCard" opacity="0">
+          <rect class="bg" x="130" y="120" width="260" height="120" rx="22"/>
+          <text x="156" y="160" fill="var(--muted)" font-size="13" font-weight="600">DAILY REPORT</text>
+          <text x="156" y="196" fill="var(--text)" font-size="26" font-weight="700">07:00 · on time</text>
+          <circle cx="352" cy="148" r="14" fill="var(--good)"/>
+          <path d="M345 148 l5 5 l9 -10" fill="none" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="156" y="222" fill="var(--muted)" font-size="13">Numbers match the source. Nobody had to ask.</text>
+        </g>
+      </svg>
     </div>
-    <svg id="wsSvg" viewBox="0 0 820 120" role="img" aria-label="A line draws from an idea through four steps, each step gets checked, then the line lights up.">
-      <path class="base" d="M30 60 C 150 60, 190 30, 300 40 S 470 90, 560 70 S 720 40, 790 60" fill="none" stroke-width="2"/>
-      <path class="draw" id="wsPath" d="M30 60 C 150 60, 190 30, 300 40 S 470 90, 560 70 S 720 40, 790 60" fill="none" stroke-width="3" stroke-linecap="round"/>
-      <g id="wsNodes"></g>
-      <circle class="idea" id="wsIdea" cx="30" cy="60" r="7"/>
-    </svg>
-    <div class="dots" id="wsDots"><i class="on"></i><i></i><i></i><i></i></div>
   </div>
 </section>
 
@@ -552,38 +586,72 @@
   const words = q.querySelectorAll('.w');
 
 
-  // Workshop: scroll-driven story
+  // Workshop: from sketch to system (scroll-scrubbed, reversible)
   (function () {
     const sec = document.getElementById('workshop');
     const steps = [...document.querySelectorAll('#wsSteps .st')], dots = [...document.querySelectorAll('#wsDots i')];
-    const svg = document.getElementById('wsSvg'), path = document.getElementById('wsPath'), g = document.getElementById('wsNodes');
-    const NS = 'http://www.w3.org/2000/svg', L = path.getTotalLength();
-    path.style.strokeDasharray = L; path.style.strokeDashoffset = L;
-    const fr = [0.22, 0.44, 0.66, 0.88, 1];
-    const nodes = fr.map(f => {
-      const pt = path.getPointAtLength(L * f);
-      const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.setAttribute('r', 10); c.setAttribute('class', 'node');
-      const t = document.createElementNS(NS, 'path'); t.setAttribute('d', `M${pt.x - 4.5} ${pt.y} l3 3 l6 -6.5`); t.setAttribute('class', 'tick');
-      g.appendChild(c); g.appendChild(t); return { c, t, f };
-    });
+    const sketch = document.getElementById('wsSketch'), sk = [...sketch.querySelectorAll('.sk')];
+    const built = document.getElementById('wsBuilt'), lines = [...built.querySelectorAll('.ln')], boxes = [...built.querySelectorAll('.bx')];
+    const scan = document.getElementById('wsScan'), card = document.getElementById('wsCard'), flowG = document.getElementById('wsFlow');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const clamp = v => Math.max(0, Math.min(1, v));
+    const seg = (p, a, b) => clamp((p - a) / (b - a));
+    const ease = t => t * t * (3 - 2 * t);
+    const NS = 'http://www.w3.org/2000/svg';
+    const flows = lines.map(() => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 3.2); c.setAttribute('class', 'flow'); flowG.appendChild(c); return c; });
+    const order = [0, 1, 2, 3, 4]; // boxes appear sources -> pipeline -> report
+    let state = { p: 0 };
+
     function update() {
       let p = 1;
       if (!reduce) { const r = sec.getBoundingClientRect(); p = clamp(-r.top / (r.height - innerHeight)); }
+      state.p = p;
       const step = Math.min(3, Math.floor(p * 4 + 0.0001));
       steps.forEach((el, i) => el.classList.toggle('on', reduce || i === step));
       dots.forEach((el, i) => el.classList.toggle('on', i === step));
-      const draw = reduce ? 1 : clamp((p - 0.22) / 0.26);
-      path.style.strokeDashoffset = L * (1 - draw);
-      const checks = reduce ? nodes.length : Math.floor(clamp((p - 0.5) / 0.24) * nodes.length + 0.0001);
-      nodes.forEach((n, i) => {
-        n.c.classList.toggle('on', draw >= n.f - 0.001);
-        n.c.classList.toggle('ok', i < checks);
-        n.t.classList.toggle('ok', i < checks);
+
+      // 1. sketch draws, then fades as the clean build takes over
+      const t1 = ease(seg(p, 0.02, 0.22));
+      sk.forEach((el, i) => { const local = clamp(t1 * sk.length - i * 0.6); el.style.strokeDashoffset = 1 - local; });
+      sketch.style.opacity = reduce ? 0 : 1 - ease(seg(p, 0.27, 0.38));
+
+      // 2. AI builds: boxes pop in, lines draw
+      const t2 = reduce ? 1 : seg(p, 0.28, 0.5);
+      boxes.forEach((b, i) => {
+        const k = ease(clamp(t2 * 5 - order[i] * 0.8));
+        b.style.opacity = k; b.style.transform = `translateY(${(1 - k) * 10}px)`;
       });
-      svg.classList.toggle('shipped', reduce || p > 0.78);
+      lines.forEach((l, i) => { const k = ease(clamp(t2 * 4 - (i < 3 ? 0.9 : 2.6))); l.style.strokeDashoffset = 1 - k; });
+
+      // 3. a human checks: scan line sweeps, parts turn green
+      const t3 = reduce ? 1 : seg(p, 0.52, 0.74);
+      const x = 6 + t3 * 508;
+      scan.setAttribute('x1', x); scan.setAttribute('x2', x);
+      scan.setAttribute('opacity', t3 > 0 && t3 < 1 ? 0.9 : 0);
+      boxes.forEach(b => b.classList.toggle('ok', t3 > 0 && x >= +b.dataset.cx));
+      lines.forEach((l, i) => l.classList.toggle('ok', t3 > 0 && x >= (i < 3 ? 222 : 384)));
+
+      // 4. it ships: the diagram steps back, the result is what remains
+      const t4 = reduce ? 1 : ease(seg(p, 0.78, 0.94));
+      built.style.opacity = 1 - 0.93 * t4;
+      built.style.transform = `scale(${1 - 0.08 * t4})`; built.style.transformOrigin = '260px 180px';
+      card.setAttribute('opacity', t4);
+      card.style.transform = `translateY(${(1 - t4) * 16}px)`;
     }
+
+    // data dots flowing along the lines while the system is built and running
+    const L = lines.map(l => l.getTotalLength());
+    function flow(now) {
+      requestAnimationFrame(flow);
+      const on = state.p > 0.4 && state.p < 0.8 && !reduce;
+      flows.forEach((c, i) => {
+        if (!on) { c.setAttribute('opacity', 0); return; }
+        const q = ((now / 1400) + i * 0.27) % 1, pt = lines[i].getPointAtLength(L[i] * q);
+        c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.setAttribute('opacity', 0.9);
+      });
+    }
+    requestAnimationFrame(flow);
+
     addEventListener('scroll', update, { passive: true });
     addEventListener('touchmove', update, { passive: true });
     addEventListener('resize', update);
