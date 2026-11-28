@@ -180,7 +180,7 @@
 
   /* ---- Sketch layer, coffee, cat ---- */
   :root { --doodle: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22560%22%20height%3D%22560%22%20viewBox%3D%220%200%20560%20560%22%20fill%3D%22none%22%20stroke%3D%22%238a8a8f%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-opacity%3D%22.10%22%3E%20%3Cellipse%20cx%3D%2280%22%20cy%3D%2270%22%20rx%3D%2234%22%20ry%3D%2210%22/%3E%3Cpath%20d%3D%22M46%2070%20v48%20q34%2016%2068%200%20v-48%22/%3E%3Cpath%20d%3D%22M46%2094%20q34%2015%2068%200%22/%3E%20%3Cpath%20d%3D%22M160%2090%20q40%20-18%2082%20-2%20m-10%20-10%20l10%2010%20l-12%206%22/%3E%20%3Cpath%20d%3D%22M330%2050%20q-14%200%20-14%2016%20v14%20q0%208%20-9%2010%20q9%202%209%2010%20v14%20q0%2016%2014%2016%22/%3E%3Cpath%20d%3D%22M410%2050%20q14%200%2014%2016%20v14%20q0%208%209%2010%20q-9%202%20-9%2010%20v14%20q0%2016%20-14%2016%22/%3E%20%3Ctext%20x%3D%22338%22%20y%3D%22102%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20fill%3D%22%238a8a8f%22%20fill-opacity%3D%22.14%22%20stroke%3D%22none%22%3ESELECT%20%2A%3C/text%3E%20%3Cpath%20d%3D%22M470%20210%20v-40%20m18%2040%20v-62%20m18%2062%20v-28%20m18%2028%20v-50%20m-62%2052%20h74%22/%3E%20%3Cpath%20d%3D%22M60%20250%20l9%209%20l18%20-20%22/%3E%20%3Ccircle%20cx%3D%22250%22%20cy%3D%22250%22%20r%3D%2238%22%20stroke-opacity%3D%22.08%22%20stroke-width%3D%225%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22246%22%20r%3D%2233%22%20stroke-opacity%3D%22.06%22%20stroke-width%3D%222%22/%3E%20%3Cpath%20d%3D%22M150%20360%20q20%20-26%2040%200%20t40%200%20t40%200%22/%3E%20%3Crect%20x%3D%22360%22%20y%3D%22320%22%20width%3D%2278%22%20height%3D%2244%22%20rx%3D%228%22/%3E%3Cpath%20d%3D%22M372%20336%20h40%20m-40%2012%20h28%22/%3E%20%3Cpath%20d%3D%22M470%20420%20q24%20-8%2034%2010%20q20%200%2018%2020%20q-2%2016%20-22%2014%20h-52%20q-18%200%20-16%20-18%20q2%20-14%2018%20-14%20q6%20-14%2020%20-12%22/%3E%20%3Cpath%20d%3D%22M70%20450%20h52%20m-52%200%20l10%20-8%20m-10%208%20l10%208%22/%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%22450%22%20r%3D%226%22/%3E%3Cpath%20d%3D%22M146%20450%20h44%22/%3E%3Ccircle%20cx%3D%22196%22%20cy%3D%22450%22%20r%3D%226%22/%3E%20%3Ctext%20x%3D%22250%22%20y%3D%22470%22%20font-family%3D%22monospace%22%20font-size%3D%2214%22%20fill%3D%22%238a8a8f%22%20fill-opacity%3D%22.13%22%20stroke%3D%22none%22%3EJOIN%20ON%20id%3C/text%3E%20%3Cpath%20d%3D%22M300%20150%20l14%2014%20m0%20-14%20l-14%2014%22/%3E%20%3Cpath%20d%3D%22M30%20170%20q30%2010%2060%200%22%20stroke-dasharray%3D%223%206%22/%3E%20%3Cpath%20d%3D%22M420%20520%20q10%20-20%2030%20-6%20q14%20-18%2030%202%22/%3E%20%3C/svg%3E"); }
-  section:not(.quote):not(.night), .hero { background-image: var(--doodle); background-size: 560px 560px; }
+  section:not(.quote):not(.night):not(.ws), .hero { background-image: var(--doodle); background-size: 560px 560px; }
   .hero { background-blend-mode: normal; }
 
   .mug { width: 22px; height: 22px; color: var(--accent); flex: none; overflow: visible; }
@@ -276,10 +276,12 @@
     #chapterPill { top: auto; left: auto; right: 14px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateY(8px); padding: 7px 12px 7px 9px; font-size: 12.5px; }
     #chapterPill.show { transform: none; }
     #chapterPill svg { width: 18px; height: 18px; }
-    .ws .inner { gap: 6px; }
-    .ws .steps { height: 150px; }
-    .ws .dots { margin-top: 4px; }
-    .ws .stage { max-height: 48vh; }
+    section.ws .stick { height: 100vh; height: 100svh; align-items: center; padding-top: 52px; }
+    section.night .stick { height: 100vh; height: 100svh; }
+    section.ws .inner { gap: 18px; }
+    section.ws .steps { height: 112px; }
+    section.ws .dots { margin-top: 2px; }
+    section.ws .stage { max-height: 44svh; }
   }
 
   /* Safari: never let card content widen the card */
