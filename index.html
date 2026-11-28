@@ -162,6 +162,26 @@
   @media (max-width: 520px) { .cmp .row { grid-template-columns: 70px 1fr 70px; gap: 10px; } .cmp .rv { font-size: 18px; } }
   .chart-note { margin-top: 12px; font-size: 14px; color: var(--muted); }
 
+
+  /* Workshop hologram */
+  .workshop { background: #000; color: #f5f5f7; padding: 120px 0 100px; overflow: hidden; }
+  .workshop .kicker { color: #c9a978; }
+  .workshop h2 { color: #f5f5f7; }
+  .workshop .lead { color: #a1a1a6; }
+  .holo { position: relative; margin-top: 40px; height: min(62vh, 560px); border-radius: 28px; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 60%, rgba(94,197,255,.10), transparent 60%), radial-gradient(ellipse at 50% 100%, rgba(201,169,120,.12), transparent 55%), #050608;
+    border: 1px solid rgba(255,255,255,.06); }
+  .holo canvas { width: 100%; height: 100%; display: block; }
+  .holo .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 45%; pointer-events: none;
+    background-image: linear-gradient(rgba(94,197,255,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(94,197,255,.10) 1px, transparent 1px);
+    background-size: 46px 46px; transform: perspective(500px) rotateX(62deg); transform-origin: 50% 100%;
+    -webkit-mask-image: linear-gradient(to top, #000, transparent); mask-image: linear-gradient(to top, #000, transparent); }
+  .phases { position: absolute; left: 0; right: 0; bottom: 22px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 0 16px; }
+  .phase { font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 980px; border: 1px solid rgba(255,255,255,.14); color: #86868b; background: rgba(0,0,0,.4); backdrop-filter: blur(6px); transition: all .4s; }
+  .phase.on { color: #000; background: #f1d7a8; border-color: #f1d7a8; }
+  .phase.on.ok { background: #6cc39d; border-color: #6cc39d; }
+  .holo .status { position: absolute; top: 22px; left: 26px; font: 600 13px/1.4 ui-monospace, "SF Mono", Consolas, monospace; color: rgba(158,215,255,.8); letter-spacing: .04em; }
+
   /* Horizontal scroll */
   .hscroll { height: 260vh; padding: 0; background: var(--bg); }
   .hscroll .sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
@@ -257,6 +277,7 @@
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#proof">Proof</a></li>
+      <li><a href="#workshop">Workshop</a></li>
       <li><a href="#how">How</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#next">Next</a></li>
@@ -337,6 +358,20 @@
           <p class="aside" style="color:var(--muted)">Side effect: coffee breaks got noticeably shorter.</p>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="workshop" id="workshop">
+  <div class="wrap">
+    <p class="kicker reveal">The workshop</p>
+    <h2 class="reveal">My idea. Built with AI. Proven to work.</h2>
+    <p class="lead reveal">Every system here starts as my idea. I design it and ask the right questions, AI does the heavy building, and I prove it works before anyone relies on it.</p>
+    <div class="holo reveal zoom" id="holo">
+      <div class="floor"></div>
+      <canvas id="holoCanvas" role="img" aria-label="Animation: an idea becomes a data system built by AI, then each connection is verified."></canvas>
+      <div class="status" id="holoStatus">SYSTEM · STANDBY</div>
+      <div class="phases"><span class="phase" data-p="0">1 · My idea</span><span class="phase" data-p="1">2 · Built with AI</span><span class="phase" data-p="2">3 · Proven by me</span></div>
     </div>
   </div>
 </section>
@@ -503,6 +538,109 @@
     });
   });
   const words = q.querySelectorAll('.w');
+
+
+  // Workshop hologram (original animation)
+  (function () {
+    const cv = document.getElementById('holoCanvas'), box = document.getElementById('holo');
+    const status = document.getElementById('holoStatus'), phases = [...document.querySelectorAll('.phase')];
+    const ctx = cv.getContext('2d');
+    let W = 0, H = 0;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    function size() { const r = box.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); addEventListener('resize', size);
+
+    const nodes = [], edges = [];
+    const layers = [{ r: 0, n: 1 }, { r: 120, n: 6 }, { r: 210, n: 10 }, { r: 290, n: 14 }];
+    layers.forEach((L, li) => {
+      for (let i = 0; i < L.n; i++) {
+        const a = (i / L.n) * Math.PI * 2 + li * 0.4;
+        nodes.push({ x: Math.cos(a) * L.r, y: (li - 1.5) * -38 + Math.sin(a * 2) * 14, z: Math.sin(a) * L.r, layer: li });
+      }
+    });
+    nodes.forEach((n, i) => {
+      if (n.layer === 0) return;
+      const prev = nodes.map((m, j) => ({ m, j })).filter(o => o.m.layer === n.layer - 1);
+      prev.sort((a, b) => Math.hypot(a.m.x - n.x, a.m.z - n.z) - Math.hypot(b.m.x - n.x, b.m.z - n.z));
+      edges.push([prev[0].j, i]);
+      if (prev[1] && n.layer > 1 && i % 2) edges.push([prev[1].j, i]);
+    });
+    const firstEdge = nodes.map((n, i) => edges.findIndex(e => e[1] === i));
+
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const T = { idea: 2200, build: 4200, verify: 3600, hold: 1800 };
+    const cycle = T.idea + T.build + T.verify + T.hold;
+    let t0 = performance.now(), visible = reduce, rot = 0.6, last = performance.now();
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !visible) t0 = performance.now(); visible = e.isIntersecting || reduce; }), { threshold: 0.2 }).observe(box);
+
+    function project(p) {
+      const c = Math.cos(rot), s = Math.sin(rot);
+      const x = p.x * c - p.z * s, z = p.x * s + p.z * c;
+      const tilt = 0.32, y = p.y * Math.cos(tilt) - z * Math.sin(tilt), zz = p.y * Math.sin(tilt) + z * Math.cos(tilt);
+      const scale = Math.min(W, H * 1.6) / 760, f = 700 / (700 + zz);
+      return { x: W / 2 + x * f * scale, y: H * 0.47 + y * f * scale, f };
+    }
+
+    function frame(now) {
+      requestAnimationFrame(frame);
+      if (!visible) { last = now; return; }
+      const dt = now - last; last = now;
+      if (!reduce) rot += dt * 0.00018;
+      const t = reduce ? cycle - 1 : (now - t0) % cycle;
+      let phase, built, verified;
+      if (t < T.idea) { phase = 0; built = 0; verified = 0; }
+      else if (t < T.idea + T.build) { phase = 1; built = (t - T.idea) / T.build; verified = 0; }
+      else if (t < T.idea + T.build + T.verify) { phase = 2; built = 1; verified = (t - T.idea - T.build) / T.verify; }
+      else { phase = 3; built = 1; verified = 1; }
+      phases.forEach((el, i) => { el.classList.toggle('on', i === Math.min(phase, 2)); el.classList.toggle('ok', phase >= 2 && i === 2); });
+      status.textContent = ['IDEA · DESIGNED BY IONUT', 'AI · BUILDING ' + Math.round(built * 100) + '%', 'IONUT · VERIFYING ' + Math.round(verified * 100) + '%', 'RESULT · \u2713 WORKS'][phase];
+
+      ctx.clearRect(0, 0, W, H);
+      const P = nodes.map(project);
+      const total = built * edges.length, nEdges = Math.floor(total), nOk = Math.floor(verified * edges.length);
+      ctx.lineCap = 'round';
+      edges.forEach((e, k) => {
+        if (k > nEdges || (k === nEdges && built >= 1)) return;
+        const a = P[e[0]], b = P[e[1]];
+        const prog = k < nEdges ? 1 : total - nEdges;
+        const ok = k < nOk;
+        ctx.strokeStyle = ok ? 'rgba(108,195,157,.95)' : 'rgba(110,200,255,.55)';
+        ctx.lineWidth = ok ? 2 : 1.2;
+        ctx.shadowColor = ok ? 'rgba(108,195,157,.9)' : 'rgba(110,200,255,.8)';
+        ctx.shadowBlur = ok ? 10 : 6;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(a.x + (b.x - a.x) * prog, a.y + (b.y - a.y) * prog); ctx.stroke();
+        if (!ok && prog === 1 && phase === 1) {
+          const q = ((now / 900) + k * 0.13) % 1;
+          ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(200,235,255,.9)';
+          ctx.beginPath(); ctx.arc(a.x + (b.x - a.x) * q, a.y + (b.y - a.y) * q, 1.6, 0, 7); ctx.fill();
+        }
+      });
+      ctx.shadowBlur = 0;
+      nodes.forEach((n, i) => {
+        const p = P[i];
+        if (n.layer === 0) {
+          const pulse = phase === 0 ? 1 + Math.sin(now / 220) * 0.25 : 1;
+          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 34 * pulse);
+          g.addColorStop(0, 'rgba(241,215,168,.95)'); g.addColorStop(1, 'rgba(241,215,168,0)');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, 34 * pulse, 0, 7); ctx.fill();
+          ctx.fillStyle = '#f1d7a8'; ctx.beginPath(); ctx.arc(p.x, p.y, 6 * pulse, 0, 7); ctx.fill();
+          return;
+        }
+        if (firstEdge[i] >= nEdges && built < 1) return;
+        const ok = firstEdge[i] < nOk;
+        ctx.fillStyle = ok ? '#6cc39d' : '#9ed7ff';
+        ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.arc(p.x, p.y, (n.layer === 3 ? 3.4 : 4.2) * p.f, 0, 7); ctx.fill();
+        ctx.shadowBlur = 0;
+      });
+      if (phase === 3) {
+        ctx.fillStyle = 'rgba(108,195,157,' + Math.min(1, (t - T.idea - T.build - T.verify) / 400) + ')';
+        ctx.font = '700 22px Inter, -apple-system, sans-serif'; ctx.textAlign = 'center';
+        ctx.font = '700 26px Inter, -apple-system, sans-serif'; ctx.fillText('\u2713  My idea. Works.', W / 2, H * 0.2);
+      }
+    }
+    requestAnimationFrame(frame);
+  })();
 
   // Scroll-driven effects
   const bar = document.getElementById('progress');
