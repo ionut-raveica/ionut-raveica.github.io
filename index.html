@@ -1211,6 +1211,30 @@
       src.start(t0); lfo.start(t0); src.stop(t0 + seconds); lfo.stop(t0 + seconds);
     }
 
+
+    // A short synthesized "meow": a gliding pitch through a vowel-like filter, "mi-aa-ow"
+    function meow() {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      const t = ctx.currentTime, d = 0.62;
+      const osc = ctx.createOscillator(); osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(560, t);
+      osc.frequency.linearRampToValueAtTime(880, t + 0.16);
+      osc.frequency.linearRampToValueAtTime(760, t + 0.36);
+      osc.frequency.exponentialRampToValueAtTime(430, t + d);
+      const vib = ctx.createOscillator(); vib.frequency.value = 6; const vibAmt = ctx.createGain(); vibAmt.gain.value = 9;
+      vib.connect(vibAmt).connect(osc.frequency);
+      const f1 = ctx.createBiquadFilter(); f1.type = 'bandpass'; f1.Q.value = 4;
+      f1.frequency.setValueAtTime(700, t); f1.frequency.linearRampToValueAtTime(1300, t + 0.2); f1.frequency.linearRampToValueAtTime(800, t + d);
+      const f2 = ctx.createBiquadFilter(); f2.type = 'lowpass'; f2.frequency.value = 3200;
+      const env = ctx.createGain(); env.gain.setValueAtTime(0.0001, t);
+      env.gain.exponentialRampToValueAtTime(0.35, t + 0.05);
+      env.gain.setValueAtTime(0.35, t + 0.3);
+      env.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      osc.connect(f1).connect(f2).connect(env).connect(ctx.destination);
+      osc.start(t); vib.start(t); osc.stop(t + d + 0.05); vib.stop(t + d + 0.05);
+    }
+
     let petT;
     function hearts() {
       if (reduce) return;
@@ -1225,9 +1249,10 @@
     let pets = 0, petReset;
     function pet() {
       pets++; clearTimeout(petReset); petReset = setTimeout(() => pets = 0, 6000);
-      if (pets >= 2) { pets = 0; window.__egg && window.__egg.cat(keys, typed); }
+      const egg = pets >= 2;
+      if (egg) { pets = 0; window.__egg && window.__egg.cat(keys, typed); }
       cat.classList.add('petted'); hearts();
-      if (soundOn) purr(2.6);
+      if (soundOn) { if (egg) meow(); else purr(2.6); }
       clearTimeout(petT); petT = setTimeout(() => cat.classList.remove('petted'), 2600);
     }
     cat.addEventListener('click', pet);
