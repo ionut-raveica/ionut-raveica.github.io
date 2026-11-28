@@ -584,8 +584,10 @@
       });
       svg.classList.toggle('shipped', reduce || p > 0.78);
     }
-    addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('touchmove', update, { passive: true });
     addEventListener('resize', update);
+    addEventListener('load', update);
     update();
   })();
 
