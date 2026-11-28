@@ -302,6 +302,29 @@
     .ws .stage { max-height: 48vh; }
   }
 
+
+  /* Safari: never let card content widen the card */
+  .receipts, .grid { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 760px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .receipt > *, .card > *, .term, .lane, .lane svg { min-width: 0; max-width: 100%; }
+  @media (min-width: 760px) { .receipt { grid-template-columns: 220px minmax(0, 1fr); } }
+  .term .ln > span { overflow-wrap: anywhere; }
+
+  /* Chapter pill becomes a menu */
+  #chapterPill { pointer-events: auto; cursor: pointer; border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); font-family: inherit; }
+  #chapterPill .chev { width: 10px; height: 10px; margin-left: 2px; opacity: .6; transition: transform .2s; }
+  #chapterPill[aria-expanded="true"] .chev { transform: rotate(180deg); }
+  #chapterMenu { position: fixed; z-index: 56; min-width: 200px; padding: 6px; border-radius: 16px; display: none;
+    background: color-mix(in srgb, var(--card) 92%, transparent); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+    backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%); box-shadow: var(--shadow); }
+  #chapterMenu.open { display: block; }
+  #chapterMenu button { display: flex; width: 100%; align-items: center; gap: 10px; padding: 10px 12px; border: 0; border-radius: 10px; background: transparent;
+    color: var(--text); font: 500 15px Inter, -apple-system, sans-serif; text-align: left; cursor: pointer; }
+  #chapterMenu button:hover, #chapterMenu button:focus-visible { background: color-mix(in srgb, var(--text) 8%, transparent); outline: none; }
+  #chapterMenu button small { margin-left: auto; color: var(--muted); font-size: 12px; }
+  #chapterMenu button.cur { color: var(--accent); font-weight: 650; }
+  #chapterMenu button.cur::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-left: -2px; }
+
   /* ---- Extras ---- */
   .live { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; padding: 8px 16px; border-radius: 980px; font-size: 14px; color: var(--muted);
     border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); background: color-mix(in srgb, var(--card) 60%, transparent); backdrop-filter: blur(8px); }
@@ -496,7 +519,8 @@
 <body>
 <a class="skip" href="#about">Skip to content</a>
 <div id="chapters" role="navigation" aria-label="Chapters"></div>
-<div id="chapterPill" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle class="trk" cx="12" cy="12" r="9" fill="none" stroke-width="3"/><circle class="val" id="pillRing" cx="12" cy="12" r="9" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="56.55" stroke-dashoffset="56.55"/></svg><span id="pillName">Intro</span><small id="pillNum">1/8</small></div>
+<button type="button" id="chapterPill" aria-haspopup="true" aria-expanded="false" aria-controls="chapterMenu" aria-label="Chapters"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle class="trk" cx="12" cy="12" r="9" fill="none" stroke-width="3"/><circle class="val" id="pillRing" cx="12" cy="12" r="9" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="56.55" stroke-dashoffset="56.55"/></svg><span id="pillName">Intro</span><small id="pillNum">1/8</small><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 l3 3 l3 -3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div id="chapterMenu" role="menu" aria-label="Go to chapter"></div>
 
 <nav>
   <div class="wrap">
@@ -1030,14 +1054,36 @@
       const b = document.createElement('button'); b.type = 'button'; b.className = 'seg';
       b.dataset.name = c.name; b.setAttribute('aria-label', 'Go to ' + c.name);
       const bar = document.createElement('span'); bar.className = 'bar'; bar.appendChild(document.createElement('i')); b.appendChild(bar);
-      b.addEventListener('click', () => {
-        const navH = (document.querySelector('nav:not(#chapters)') || {}).offsetHeight || 0;
-        const y = idx === 0 ? 0 : Math.max(0, starts[idx] - (c.id === 'workshop' || c.id === 'how' ? 0 : navH));
-        scrollTo({ top: y + 1, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      });
+      b.addEventListener('click', () => goTo(idx));
       wrap.appendChild(b); return b;
     });
-    let starts = [], ends = [], hideT;
+    let starts = [], ends = [], hideT, menuOpen = false, curIdx = 0;
+    const menu = document.getElementById('chapterMenu');
+    const goTo = idx => {
+      const c = CH[idx], navH = (document.querySelector('nav:not(#chapters)') || {}).offsetHeight || 0;
+      const y = idx === 0 ? 0 : Math.max(0, starts[idx] - (c.id === 'workshop' || c.id === 'how' ? 0 : navH));
+      scrollTo({ top: y + 1, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    const items = CH.map((c, idx) => {
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitem');
+      b.innerHTML = c.name + '<small>' + (idx + 1) + '/' + CH.length + '</small>';
+      b.addEventListener('click', () => { closeMenu(); goTo(idx); });
+      menu.appendChild(b); return b;
+    });
+    function placeMenu() {
+      const r = pill.getBoundingClientRect();
+      const w = Math.max(200, r.width);
+      menu.style.width = w + 'px';
+      menu.style.left = Math.min(innerWidth - w - 12, Math.max(12, r.left + r.width / 2 - w / 2)) + 'px';
+      if (r.top > innerHeight / 2) { menu.style.top = 'auto'; menu.style.bottom = (innerHeight - r.top + 8) + 'px'; }
+      else { menu.style.bottom = 'auto'; menu.style.top = (r.bottom + 8) + 'px'; }
+    }
+    function openMenu() { menuOpen = true; items.forEach((b, i) => b.classList.toggle('cur', i === curIdx)); pill.setAttribute('aria-expanded', 'true'); pill.classList.add('show'); placeMenu(); menu.classList.add('open'); items[curIdx].focus({ preventScroll: true }); }
+    function closeMenu() { menuOpen = false; pill.setAttribute('aria-expanded', 'false'); menu.classList.remove('open'); }
+    pill.addEventListener('click', e => { e.stopPropagation(); menuOpen ? closeMenu() : openMenu(); });
+    document.addEventListener('click', e => { if (menuOpen && !menu.contains(e.target)) closeMenu(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen) { closeMenu(); pill.focus(); } });
+    addEventListener('resize', () => { if (menuOpen) placeMenu(); });
     function measure() {
       const docH = document.documentElement.scrollHeight;
       starts = CH.map(c => c.el.getBoundingClientRect().top + scrollY);
@@ -1064,10 +1110,14 @@
       const total = docH > vh ? scrollY / (docH - vh) : 0;
       ring.style.strokeDashoffset = 56.55 * (1 - total);
       pName.textContent = CH[cur].name; pNum.textContent = (cur + 1) + '/' + CH.length;
-      if (fromScroll && cur > 0) {
+      const touch = matchMedia('(hover: none)').matches;
+      if (menuOpen) { pill.classList.add('show'); }
+      else if (touch) { pill.classList.toggle('show', cur > 0); }
+      else if (fromScroll && cur > 0) {
         pill.classList.add('show'); clearTimeout(hideT);
-        hideT = setTimeout(() => pill.classList.remove('show'), 1300);
+        hideT = setTimeout(() => { if (!menuOpen) pill.classList.remove('show'); }, 1300);
       }
+      curIdx = cur;
     }
     measure(); update(false);
     addEventListener('scroll', () => update(true), { passive: true });
