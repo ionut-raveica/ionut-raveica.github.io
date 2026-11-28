@@ -365,13 +365,13 @@
 <section class="workshop" id="workshop">
   <div class="wrap">
     <p class="kicker reveal">The workshop</p>
-    <h2 class="reveal">My idea. Built with AI. Proven to work.</h2>
-    <p class="lead reveal">Every system here starts as my idea. I design it and ask the right questions, AI does the heavy building, and I prove it works before anyone relies on it.</p>
+    <h2 class="reveal">Start with the right idea. Let AI build. Prove it works.</h2>
+    <p class="lead reveal">I start from the problem and shape the idea, AI does the heavy building, and I make sure it works before anyone relies on it.</p>
     <div class="holo reveal zoom" id="holo">
       <div class="floor"></div>
       <canvas id="holoCanvas" role="img" aria-label="Animation: an idea becomes a data system built by AI, then each connection is verified."></canvas>
       <div class="status" id="holoStatus">SYSTEM · STANDBY</div>
-      <div class="phases"><span class="phase" data-p="0">1 · My idea</span><span class="phase" data-p="1">2 · Built with AI</span><span class="phase" data-p="2">3 · Proven by me</span></div>
+      <div class="phases"><span class="phase" data-p="0">1 · The idea</span><span class="phase" data-p="1">2 · Built with AI</span><span class="phase" data-p="2">3 · Proven to work</span></div>
     </div>
   </div>
 </section>
@@ -593,7 +593,7 @@
       else if (t < T.idea + T.build + T.verify) { phase = 2; built = 1; verified = (t - T.idea - T.build) / T.verify; }
       else { phase = 3; built = 1; verified = 1; }
       phases.forEach((el, i) => { el.classList.toggle('on', i === Math.min(phase, 2)); el.classList.toggle('ok', phase >= 2 && i === 2); });
-      status.textContent = ['IDEA · DESIGNED BY IONUT', 'AI · BUILDING ' + Math.round(built * 100) + '%', 'IONUT · VERIFYING ' + Math.round(verified * 100) + '%', 'RESULT · \u2713 WORKS'][phase];
+      status.textContent = ['IDEA · DESIGNED', 'AI · BUILDING ' + Math.round(built * 100) + '%', 'RESULTS · VERIFYING ' + Math.round(verified * 100) + '%', 'RESULT · \u2713 WORKS'][phase];
 
       ctx.clearRect(0, 0, W, H);
       const P = nodes.map(project);
@@ -636,7 +636,7 @@
       if (phase === 3) {
         ctx.fillStyle = 'rgba(108,195,157,' + Math.min(1, (t - T.idea - T.build - T.verify) / 400) + ')';
         ctx.font = '700 22px Inter, -apple-system, sans-serif'; ctx.textAlign = 'center';
-        ctx.font = '700 26px Inter, -apple-system, sans-serif'; ctx.fillText('\u2713  My idea. Works.', W / 2, H * 0.2);
+        ctx.font = '700 26px Inter, -apple-system, sans-serif'; ctx.fillText('\u2713  Works.', W / 2, H * 0.2);
       }
     }
     requestAnimationFrame(frame);
