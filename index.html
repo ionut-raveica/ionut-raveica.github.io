@@ -163,6 +163,65 @@
   .chart-note { margin-top: 12px; font-size: 14px; color: var(--muted); }
 
 
+
+  /* ---- Extras ---- */
+  .live { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; padding: 8px 16px; border-radius: 980px; font-size: 14px; color: var(--muted);
+    border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); background: color-mix(in srgb, var(--card) 60%, transparent); backdrop-filter: blur(8px); }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 0 color-mix(in srgb, var(--good) 60%, transparent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--good) 55%, transparent); } 70% { box-shadow: 0 0 0 10px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+  .sqlcard { margin-top: 48px; max-width: 640px; border-radius: 20px; background: var(--card); box-shadow: var(--shadow); overflow: hidden; border: 1px solid color-mix(in srgb, var(--line) 50%, transparent); }
+  .sqlcard .bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; border-bottom: 1px solid color-mix(in srgb, var(--line) 50%, transparent); font-size: 12px; color: var(--muted); }
+  .sqlcard .bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
+  .sqlcard .bar span { margin-left: 8px; font-family: ui-monospace, "SF Mono", Consolas, monospace; }
+  .sqlcard pre { margin: 0; padding: 18px 20px 8px; min-height: 92px; font: 500 14.5px/1.6 ui-monospace, "SF Mono", Consolas, monospace; color: var(--text); white-space: pre-wrap; }
+  .sqlcard pre .kw { color: var(--navy); font-weight: 700; }
+  .sqlcard pre .caret { display: inline-block; width: 8px; height: 1.1em; vertical-align: -2px; background: var(--accent); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .sqlcard .result { display: flex; align-items: baseline; gap: 14px; padding: 6px 20px 4px; opacity: 0; transform: translateY(6px); transition: all .5s; }
+  .sqlcard .result.on { opacity: 1; transform: none; }
+  .sqlcard .result .lbl { font: 500 12px ui-monospace, Consolas, monospace; color: var(--muted); }
+  .sqlcard .result .val { font-size: 30px; font-weight: 800; letter-spacing: -.03em; }
+  .sqlcard .note { padding: 4px 20px 18px; font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; font-size: 16px; color: var(--accent); opacity: 0; transform: rotate(-1.5deg) translateY(6px); transition: all .6s .3s; }
+  .sqlcard .note.on { opacity: 1; transform: rotate(-1.5deg); }
+
+  .speed { display: inline-flex; align-items: baseline; gap: 10px; margin-top: 18px; padding: 10px 18px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .speed b { font-size: 28px; font-weight: 800; letter-spacing: -.03em; color: var(--accent); }
+  .speed span { color: var(--muted); font-size: 15px; }
+
+  .term { margin-top: 16px; border-radius: 14px; background: #0b0c0e; color: #d8dde3; font: 500 13px/1.7 ui-monospace, "SF Mono", Consolas, monospace; padding: 14px 16px; overflow-x: auto; }
+  .term .ln { opacity: 0; transform: translateX(-6px); transition: all .35s; white-space: pre; }
+  .term.in .ln { opacity: 1; transform: none; }
+  .term .ok { color: #6cc39d; } .term .warn { color: #e3c27a; } .term .bad { color: #e07a63; } .term .dim { color: #7b8188; }
+  .term-cap { margin-top: 6px; font-size: 12px; color: var(--muted); }
+
+  .queue { margin-top: 16px; display: grid; gap: 10px; }
+  .queue .row { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+  .queue .dots { display: flex; flex-wrap: wrap; gap: 5px; }
+  .queue .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--bad); opacity: 0; transform: scale(.4); transition: all .3s; }
+  .queue .dots.after i { background: var(--good); }
+  .queue.in .dots i { opacity: 1; transform: none; }
+
+  .panel .clock { font: 600 13px ui-monospace, "SF Mono", Consolas, monospace; color: var(--accent); letter-spacing: .02em; }
+  .panel.dark .clock { color: var(--accent-soft); }
+
+  .card, .receipt, .panel, .chart-card { position: relative; }
+  .card::after, .receipt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%); }
+  .card:hover::after, .receipt:hover::after { opacity: 1; }
+
+  .step.here::before { border-color: var(--accent); background: var(--accent); animation: pulse-gold 2s infinite; }
+  @keyframes pulse-gold { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); } 70% { box-shadow: 0 0 0 12px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+  .here-tag { display: inline-block; margin-left: 10px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--bg); background: var(--accent); padding: 3px 8px; border-radius: 6px; vertical-align: 3px; }
+
+  .reply { margin-top: 18px; font-size: 15px; color: var(--muted); }
+  .magnet { transition: transform .25s cubic-bezier(.2,.7,.2,1); will-change: transform; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pulse, .step.here::before, .sqlcard pre .caret { animation: none !important; }
+    .sqlcard .result, .sqlcard .note, .term .ln, .queue .dots i { opacity: 1 !important; transform: none !important; transition: none !important; }
+  }
+
   /* Workshop: from sketch to system (scroll-scrubbed) */
   .ws { height: 420vh; position: relative; background: var(--bg); padding: 0; }
   .ws .stick { position: sticky; top: 0; height: 100vh; display: grid; align-items: center; overflow: hidden; }
@@ -312,6 +371,7 @@
       <a class="btn outline" href="Ionut-Raveica-CV.pdf" download>Download CV</a>
       <a class="btn ghost" href="#proof">See the proof</a>
     </div>
+    <div><span class="live reveal d4"><span class="pulse"></span>Status: morning reports on time. Coffee: in progress.</span></div>
     <div class="scroll-hint reveal d4"><span class="mouse"></span>Scroll</div>
   </div>
 </header>
@@ -324,6 +384,12 @@
     <p class="lead reveal right">I wrote my first SQL on Oracle in a computer science high school, then studied economics at a school of management. Both stuck, but the databases won on hours: I've spent more time arguing with query plans than with economists.</p>
     <p class="lead reveal right d1">The management side is why I ask what a number is for before I ask how to calculate it. Budgets, KPIs and decisions run on these reports, so <strong>I care whether the query runs, and even more whether the number means what the report claims it means.</strong></p>
     <p class="lead reveal right d2">Today I keep company-wide reporting running in Cegeka's internal data team, across on-premises SQL Server, Azure Data Factory and our move to Databricks. The title says Associate. Production incidents don't check titles.</p>
+    <div class="sqlcard reveal" id="sqlCard" aria-label="Example: a query runs fine, but the real question is what the number means.">
+      <div class="bar"><i></i><i></i><i></i><span>monthly_report.sql</span></div>
+      <pre id="sqlCode"></pre>
+      <div class="result" id="sqlResult"><span class="lbl">revenue</span><span class="val">1,284,331</span></div>
+      <div class="note" id="sqlNote">Runs fine. But which currency? Before or after returns?</div>
+    </div>
 
   </div>
 </section>
@@ -343,6 +409,7 @@
         <div class="row"><div class="rl">With AI</div><div class="track2"><div class="fillbar fast" style="--w:5%"></div></div><div class="rv strong">6–8 h</div></div>
       </div>
       <p class="chart-note">Manual estimate: about a month of one engineer's time. Same scope, same checks, a fraction of the time.</p>
+      <div class="speed"><b>~20×</b><span>faster. Same checks. Same engineer, slightly less tired.</span></div>
     </div>
   </div>
 </section>
@@ -357,6 +424,14 @@
         <div>
           <h3>Automated the morning pipeline check</h3>
           <p>One command now replaces the manual check of production pipelines: status, ETA, delays against the usual runtime and failure triage. Mornings start with answers instead of detective work.</p>
+          <div class="term" id="term">
+            <div class="ln"><span class="dim">$</span> status --morning</div>
+            <div class="ln">finance_daily     <span class="ok">✓ on time</span></div>
+            <div class="ln">hr_snapshot       <span class="ok">✓ on time</span></div>
+            <div class="ln">sales_load        <span class="warn">⚠ running, +18 min vs usual · ETA 07:40</span></div>
+            <div class="ln">crm_sync          <span class="bad">✗ failed → likely cause: source timeout</span></div>
+          </div>
+          <p class="term-cap">Example output. Names changed to protect the innocent pipelines.</p>
         </div>
       </div>
       <div class="receipt reveal right">
@@ -364,6 +439,10 @@
         <div>
           <h3>Calmed down the central reporting server</h3>
           <p>A handful of heavy queries were holding everyone else up. Fair limits per workload and automated cleanup cut the waiting by 97%, and the longest wait from 136 minutes to 5.</p>
+          <div class="queue" id="queue">
+            <div class="row"><span>Before</span><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="row"><span>After</span><div class="dots after"><i></i></div></div>
+          </div>
           <p class="aside" style="color:var(--muted)">Side effect: coffee breaks got noticeably shorter.</p>
         </div>
       </div>
@@ -430,11 +509,11 @@
 
     </div>
     <div class="track" id="track">
-      <div class="panel"><div class="n">01</div><div><h3>Notice</h3><p>Monitoring, failure tickets and a morning status that already knows what broke overnight.</p></div></div>
-      <div class="panel"><div class="n">02</div><div><h3>Trace</h3><p>Follow the data from source to report. "It failed" is where I start, not where I stop.</p></div></div>
-      <div class="panel"><div class="n">03</div><div><h3>Fix at the source</h3><p>Recover missing data and fix the cause, not the symptom. Undocumented logic included.</p></div></div>
-      <div class="panel"><div class="n">04</div><div><h3>Prove it</h3><p>Before and after, in numbers: runtime, waits, cost, rows. If it can't be measured, it isn't done.</p></div></div>
-      <div class="panel dark"><div class="n">05</div><div><h3>Automate it</h3><p>Turn the fix into a system, so nobody has to do it by hand again. Including me.</p></div></div>
+      <div class="panel"><div class="n">01</div><div><p class="clock">02:14 · alert in, ticket open</p><h3>Notice</h3><p>Monitoring, failure tickets and a morning status that already knows what broke overnight.</p></div></div>
+      <div class="panel"><div class="n">02</div><div><p class="clock">02:31 · found it, upstream</p><h3>Trace</h3><p>Follow the data from source to report. "It failed" is where I start, not where I stop.</p></div></div>
+      <div class="panel"><div class="n">03</div><div><p class="clock">03:05 · fixed where it started</p><h3>Fix at the source</h3><p>Recover missing data and fix the cause, not the symptom. Undocumented logic included.</p></div></div>
+      <div class="panel"><div class="n">04</div><div><p class="clock">07:00 · report on time, numbers match</p><h3>Prove it</h3><p>Before and after, in numbers: runtime, waits, cost, rows. If it can't be measured, it isn't done.</p></div></div>
+      <div class="panel dark"><div class="n">05</div><div><p class="clock">Later · never by hand again</p><h3>Automate it</h3><p>Turn the fix into a system, so nobody has to do it by hand again. Including me.</p></div></div>
     </div>
     <div class="hbar"><span id="hbar"></span></div>
   </div>
@@ -499,7 +578,7 @@
       <div class="step"><p class="when">2014 – 2018</p><h3>Mathematics &amp; Computer Science</h3><p>"Grigore C. Moisil" High School, Iași, intensive informatics. First SQL, Oracle certificate.</p></div>
       <div class="step"><p class="when">2018 – 2021</p><h3>Bachelor's in Business / Managerial Economics</h3><p>Griffiths School of Management, Emanuel University of Oradea.</p></div>
       <div class="step"><p class="when">2022 – 2023</p><h3>Catalog Associate, Amazon</h3><p>Product catalog data for customers: fixing listing errors, working with vendors, onboarding sellers. Where data quality stopped being abstract.</p></div>
-      <div class="step"><p class="when">2023 – now</p><h3>Associate Data Engineer, Cegeka</h3><p>Internal data team. Reporting, pipelines, performance and the move to Databricks.</p></div>
+      <div class="step here"><p class="when">2023 – now <span class="here-tag">you are here</span></p><h3>Associate Data Engineer, Cegeka</h3><p>Internal data team. Reporting, pipelines, performance and the move to Databricks.</p></div>
       <div class="step"><p class="when">Next</p><h3>AI-powered DataOps</h3><p>From fixing pipelines by hand to building the systems that fix themselves.</p></div>
     </div>
   </div>
@@ -510,8 +589,9 @@
     <p class="kicker reveal">Contact</p>
     <h2 class="reveal zoom">Let's talk data. Or drums.</h2>
     <p class="lead reveal">Based in Romania, open to remote B2B work anywhere in the EU. No buzzwords, just a direct conversation.</p>
+    <p class="reply reveal">Reply time: usually same day. Faster than most nightly loads.</p>
     <div class="cta reveal">
-      <a class="btn primary" href="mailto:raveicaionutdaniel@gmail.com">Email me</a>
+      <a class="btn primary magnet" href="mailto:raveicaionutdaniel@gmail.com">Email me</a>
       <a class="btn outline" href="Ionut-Raveica-CV.pdf" download>Download CV</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/ionutraveica/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
@@ -657,6 +737,61 @@
     addEventListener('resize', update);
     addEventListener('load', update);
     update();
+  })();
+
+
+  // ---- Extras ----
+  (function () {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const once = (el, fn, th = 0.35) => { if (!el) return; const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fn(); o.disconnect(); } }), { threshold: th }); o.observe(el); };
+
+    // SQL card: type the query, show the result, then the human question
+    const code = document.getElementById('sqlCode'), res = document.getElementById('sqlResult'), note = document.getElementById('sqlNote');
+    const q = "SELECT SUM(amount) AS revenue\nFROM   sales\nWHERE  month = '2026-10';";
+    const hl = t => t.replace(/\b(SELECT|SUM|AS|FROM|WHERE)\b/g, '<span class="kw">$1</span>');
+    if (code) {
+      if (reduce) { code.innerHTML = hl(q); res.classList.add('on'); note.classList.add('on'); }
+      else {
+        code.innerHTML = '<span class="caret"></span>';
+        once(document.getElementById('sqlCard'), () => {
+          let i = 0;
+          const tick = () => {
+            i++; code.innerHTML = hl(q.slice(0, i)) + '<span class="caret"></span>';
+            if (i < q.length) setTimeout(tick, q[i - 1] === '\n' ? 220 : 38);
+            else setTimeout(() => { res.classList.add('on'); setTimeout(() => note.classList.add('on'), 700); }, 350);
+          };
+          setTimeout(tick, 300);
+        });
+      }
+    }
+
+    // Terminal lines appear one by one
+    const term = document.getElementById('term');
+    if (term) {
+      [...term.querySelectorAll('.ln')].forEach((l, i) => l.style.transitionDelay = (i * 0.35) + 's');
+      once(term, () => term.classList.add('in'));
+    }
+
+    // Queue dots: fill, then the "before" row stays as a reminder
+    const queue = document.getElementById('queue');
+    if (queue) {
+      [...queue.querySelectorAll('i')].forEach((d, i) => d.style.transitionDelay = (i * 0.03) + 's');
+      once(queue, () => queue.classList.add('in'));
+    }
+
+    // Spotlight following the cursor on cards
+    document.querySelectorAll('.card, .receipt').forEach(c => c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }));
+
+    // Magnetic buttons (desktop only)
+    if (!reduce && matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('.contact .btn').forEach(b => {
+        b.classList.add('magnet');
+        b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`; });
+        b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+      });
+    }
   })();
 
   // Scroll-driven effects
