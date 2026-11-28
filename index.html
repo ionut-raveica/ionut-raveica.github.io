@@ -363,6 +363,7 @@
     box-shadow: var(--shadow); opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .35s, transform .35s; }
   #etlChip.show { opacity: 1; transform: none; pointer-events: auto; }
   footer { padding-bottom: 96px !important; }
+  .inline-mug { width: 18px; height: 18px; vertical-align: -4px; margin: 0 1px; color: var(--accent); }
   #etlChip:hover { border-color: var(--accent); }
   @media (prefers-reduced-motion: reduce) { #etlDone.timing .x .cd { animation-duration: 10s; } }
 
@@ -911,7 +912,7 @@
 <button type="button" id="etlChip" aria-label="Show the ETL run about me again">✓ ETL run: about me</button>
 <div id="toast" role="status" aria-live="polite"></div>
 <footer>
-  <div class="wrap">© <span id="y">2026</span> Ionuț Raveica · Romania · Open to remote B2B work across the EU<div class="egg-hint">There's an easter egg. Three, actually. Tip: ask for a coffee and pet the cat while you read more about me.</div></div>
+  <div class="wrap">© <span id="y">2026</span> Ionuț Raveica · Romania · Open to remote B2B work across the EU<div class="egg-hint">There's an easter egg. Three, actually. Tip: ask for a <svg class="mug inline-mug" viewBox="0 0 24 24"><path d="M5 10 h11 v5 a5 5 0 0 1 -5 5 h-1 a5 5 0 0 1 -5 -5 z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 11.5 h1.6 a2.4 2.4 0 0 1 0 4.8 h-1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="st" d="M8.5 7 q-1 -1.5 0 -3" fill="none" stroke-width="1.5" stroke-linecap="round"/><path class="st s2" d="M11 7 q-1 -1.5 0 -3" fill="none" stroke-width="1.5" stroke-linecap="round"/><path class="st s3" d="M13.5 7 q-1 -1.5 0 -3" fill="none" stroke-width="1.5" stroke-linecap="round"/></svg> and pet the cat while you read more about me.</div></div>
 </footer>
 
 <script>
@@ -1096,7 +1097,7 @@ window.__onScroll = [];
     // every coffee on the page is clickable: the hero pill, the side-effect mug, the sketched mug
     let lastRain = 0;
     const rainOnce = e => { e.stopPropagation(); const now = Date.now(); if (now - lastRain < 1200) return; lastRain = now; coffeeRain(); };
-    document.querySelectorAll('.live, .side .mug, .sk-mug').forEach(el => {
+    document.querySelectorAll('.live, .side .mug, .sk-mug, .inline-mug').forEach(el => {
       el.style.cursor = 'pointer'; el.style.pointerEvents = 'auto';
       el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', 'Coffee');
       el.removeAttribute('aria-hidden');
