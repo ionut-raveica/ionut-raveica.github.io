@@ -973,7 +973,7 @@
           const k = keys[Math.floor(Math.random() * keys.length)];
           k.classList.add('on'); setTimeout(() => k.classList.remove('on'), 180);
           if (i < msg.length) setTimeout(step, reduce ? 0 : 90);
-          else toast('QA approved. 5 out of 5 purrs.');
+          else toast('QA approved. 2 out of 2 purrs.');
         };
         step();
       }
@@ -1225,7 +1225,7 @@
     let pets = 0, petReset;
     function pet() {
       pets++; clearTimeout(petReset); petReset = setTimeout(() => pets = 0, 6000);
-      if (pets >= 5) { pets = 0; window.__egg && window.__egg.cat(keys, typed); }
+      if (pets >= 2) { pets = 0; window.__egg && window.__egg.cat(keys, typed); }
       cat.classList.add('petted'); hearts();
       if (soundOn) purr(2.6);
       clearTimeout(petT); petT = setTimeout(() => cat.classList.remove('petted'), 2600);
