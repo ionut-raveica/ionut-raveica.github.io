@@ -1133,11 +1133,11 @@ window.__onScroll = [];
     const box = document.getElementById('etlDone'); if (!box) return;
     const ids = ['top', 'about', 'proof', 'workshop', 'how', 'work', 'next', 'contact'];
     const els = ids.map(id => document.getElementById(id)).filter(Boolean);
-    const dwell = new Map(els.map(e => [e, 0])), since = new Map();
+    const dwell = new Map(els.map(e => [e, 0])), since = new Map(), visited = new Set();
     const t0 = Date.now(); let shown = false;
     try { shown = sessionStorage.getItem('etlDone') === '1'; } catch (e) {}
     const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) since.set(e.target, Date.now());
+      if (e.isIntersecting) { since.set(e.target, Date.now()); visited.add(e.target); }
       else if (since.has(e.target)) { dwell.set(e.target, dwell.get(e.target) + Date.now() - since.get(e.target)); since.delete(e.target); }
     }), { threshold: 0.35 });
     els.forEach(e => io.observe(e));
@@ -1151,7 +1151,7 @@ window.__onScroll = [];
       if (n < Math.ceil(els.length / 2)) return;
       shown = true; try { sessionStorage.setItem('etlDone', '1'); } catch (e) {}
       const sec = Math.round((Date.now() - t0) / 1000);
-      document.getElementById('etlRead').textContent = n + ' of ' + els.length + ' chapters about me';
+      visited.add(document.getElementById('contact')); const done = els.filter(x => visited.has(x)).length; document.getElementById('etlRead').textContent = done + ' of ' + els.length + ' chapters about me';
       document.getElementById('etlTime').textContent = 'Runtime ' + String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0') + '.';
       setTimeout(() => open(true), 600);
     }
