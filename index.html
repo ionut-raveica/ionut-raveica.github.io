@@ -861,8 +861,8 @@
 </section>
 
 </main>
-<div id="etlDone" role="dialog" aria-live="polite" aria-label="ETL run complete">
-  <div class="hd"><span class="ok">✓</span>ETL run complete<button type="button" class="x" id="etlClose" aria-label="Close">×</button></div>
+<div id="etlDone" role="dialog" aria-live="polite" aria-label="ETL run complete: about me">
+  <div class="hd"><span class="ok">✓</span>ETL run complete: about me<button type="button" class="x" id="etlClose" aria-label="Close">×</button></div>
   <ol>
     <li><b>Extract</b><span id="etlRead">chapters read</span></li>
     <li><b>Transform</b><span>story → context</span></li>
@@ -1111,7 +1111,7 @@ window.__onScroll = [];
       if (n < Math.ceil(els.length / 2)) return;
       shown = true; try { sessionStorage.setItem('etlDone', '1'); } catch (e) {}
       const sec = Math.round((Date.now() - t0) / 1000);
-      document.getElementById('etlRead').textContent = n + ' of ' + els.length + ' chapters read';
+      document.getElementById('etlRead').textContent = n + ' of ' + els.length + ' chapters about me';
       document.getElementById('etlTime').textContent = 'Runtime ' + String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0') + '.';
       setTimeout(() => box.classList.add('show'), 600);
     }
