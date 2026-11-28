@@ -958,9 +958,9 @@
       if (buf === 'coffee') { buf = ''; coffeeRain(); }
     });
 
-    // on phones: tap the hero coffee cup three times
+    // tap the hero coffee pill once (works everywhere)
     const pill = document.querySelector('.live'); let taps = 0, tapT;
-    if (pill) { pill.style.cursor = 'pointer'; pill.addEventListener('click', () => { taps++; clearTimeout(tapT); tapT = setTimeout(() => taps = 0, 1500); if (taps >= 3) { taps = 0; coffeeRain(); } }); }
+    if (pill) { pill.style.cursor = 'pointer'; pill.addEventListener('click', () => { taps++; clearTimeout(tapT); tapT = setTimeout(() => taps = 0, 1500); if (taps >= 1) { taps = 0; coffeeRain(); } }); }
 
     // five pets: the QA department walks across the keyboard
     window.__egg = {
@@ -982,7 +982,7 @@
     // for the ones who open the console
     console.log('%cHi, fellow engineer.', 'font: 700 16px Inter, sans-serif; color: #c9a978');
     console.log('%cSELECT * FROM opportunities WHERE remote = 1 AND drama = 0;', 'font: 13px monospace; color: #6cc39d');
-    console.log('Two eggs on this page: one purrs, one needs caffeine. Type it (or tap the cup three times).');
+    console.log('Two eggs on this page: one purrs, one needs caffeine. Type it (or tap the cup).');
   })();
 
   // ---- Extras ----
