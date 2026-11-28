@@ -13,6 +13,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ionut-raveica.github.io/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ionuț Raveica","jobTitle":"Associate Data Engineer","url":"https://ionut-raveica.github.io/","sameAs":["https://www.linkedin.com/in/ionutraveica/"],"knowsAbout":["Data Engineering","Azure Data Factory","SQL Server","SSIS","Control-M","DataOps","AI-assisted development"],"address":{"@type":"PostalAddress","addressCountry":"RO"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238C7352'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EIR%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +51,7 @@
     }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
   body {
     font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
     background: var(--bg);
@@ -59,6 +61,9 @@
     overflow-x: clip;
   }
   a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-weight: 600; }
+  .skip:focus { top: 12px; }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
   /* Progress bar */
@@ -78,7 +83,8 @@
   nav ul { display: flex; gap: 26px; list-style: none; font-size: 13px; color: var(--muted); }
   nav ul a { transition: color .2s; }
   nav ul a:hover, nav ul a.active { color: var(--text); }
-  @media (max-width: 680px) { nav ul { display: none; } }
+  .navcta { display: none; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 980px; background: var(--text); color: var(--bg); }
+  @media (max-width: 680px) { nav ul { display: none; } .navcta { display: inline-block; } }
 
   /* Hero */
   .hero { position: relative; min-height: 100vh; display: flex; align-items: center; text-align: center; padding: 120px 0 80px; overflow: hidden; }
@@ -122,6 +128,7 @@
   .reveal.right { transform: translateX(70px); }
   .reveal.zoom { transform: scale(.88); }
   .reveal.in { opacity: 1; transform: none; }
+  @media (max-width: 760px) { .reveal.left, .reveal.right { transform: translateY(32px); } .reveal.left.in, .reveal.right.in { transform: none; } }
   .d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; } .d3 { transition-delay: .24s; } .d4 { transition-delay: .32s; }
 
   /* Stats */
@@ -154,7 +161,7 @@
   .chart-note { margin-top: 12px; font-size: 14px; color: var(--muted); }
 
   /* Horizontal scroll */
-  .hscroll { height: 340vh; padding: 0; background: var(--bg); }
+  .hscroll { height: 260vh; padding: 0; background: var(--bg); }
   .hscroll .sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
   .hscroll .intro { padding-bottom: 36px; width: 100%; }
   .track { display: flex; gap: 24px; padding: 0 max(24px, calc((100vw - 1040px) / 2 + 24px)); will-change: transform; }
@@ -238,11 +245,13 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#about">Skip to content</a>
 <div id="progress"></div>
 
 <nav>
   <div class="wrap">
     <a class="brand" href="#top">Ionuț Raveica</a>
+    <a class="navcta" href="#contact">Contact</a>
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#proof">Proof</a></li>
@@ -268,6 +277,7 @@
   </div>
 </header>
 
+<main id="main">
 <section class="alt" id="about">
   <div class="wrap">
     <p class="kicker reveal left">About</p>
@@ -359,23 +369,16 @@
 <section class="alt" id="receipts">
   <div class="wrap">
     <p class="kicker reveal">Receipts</p>
-    <h2 class="reveal">Claims are cheap. Here are the details.</h2>
+    <h2 class="reveal">Two more, for the skeptics.</h2>
     <div class="receipts">
       <div class="receipt reveal left">
-        <div class="big">Hours,<br>not a month</div>
-        <div>
-          <h3>Mapped the Databricks migration cut-over</h3>
-          <p>With AI, analyzed around 1,000 SQL objects and 100+ tables in 6–8 hours to decide which on-premises loads to retire, then built an automated, reversible decommission job.</p>
-        </div>
-      </div>
-      <div class="receipt reveal right">
         <div class="big">~1 hour</div>
         <div>
           <h3>Automated the morning pipeline check</h3>
           <p>One command now replaces the manual check of production pipelines: status, ETA, delays against the usual runtime and failure triage. Mornings start with answers instead of detective work.</p>
         </div>
       </div>
-      <div class="receipt reveal left">
+      <div class="receipt reveal right">
         <div class="big">−97%</div>
         <div>
           <h3>Calmed down the central reporting server</h3>
@@ -427,6 +430,7 @@
   </div>
 </section>
 
+</main>
 <footer>
   <div class="wrap">© <span id="y">2026</span> Ionuț Raveica · Romania · Open to remote B2B work across the EU</div>
 </footer>
