@@ -536,6 +536,48 @@ aside button{border:0;background:none}aside button:disabled{opacity:.35}#step{fo
 }
 @media(min-width:1021px){#step{display:none}}
 @media(max-height:700px) and (max-width:760px){.hero .seal{width:min(100%,16svh)}.section.hero{padding-top:calc(var(--bar) + 10px)}.hero .roster{margin-bottom:13px}}
+.compareUI{text-align:left;min-width:0}
+.filters{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(110px,1fr);gap:14px;margin-bottom:16px}
+.filters label{font-size:14px;font-weight:700;color:#c9cbd6;min-width:0}
+.filters select{display:block;color:white;padding:10px 12px;min-height:46px;font-size:16px;margin-top:6px;text-overflow:ellipsis}
+.switcher{display:flex;align-items:stretch;background:#090d15b3;border:1px solid #49505d;border-radius:8px;padding:3px}
+.switcher button{flex:1;min-width:0;white-space:nowrap;border-radius:5px;font-weight:700;color:#d4d7e2;font-size:clamp(13px,1.03vw,16px);transition:background-color .16s,color .16s,transform .15s var(--ease)}
+.switcher button[aria-pressed=true]{color:white;background:#9f1058}
+.compareRows{margin:21px 0 15px;display:grid;gap:19px}
+.compareRow{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.compareRow .player{margin-right:auto}.compareRow .rate{font-weight:700;font-size:1.16em;color:var(--row)}
+.compareRow .gap{min-width:4.7em;font-weight:700;text-align:right;font-size:.95em}
+.odds .gap{font-size:15px;min-width:6.7em;color:#d2d7de;font-weight:400}
+.meter{flex-basis:100%;height:8px;background:#ffffff22;border-radius:6px;position:relative}
+.meter i{background:var(--row);position:absolute;height:100%;border-radius:6px}
+.centered .meter:after{content:'';position:absolute;left:50%;height:16px;top:-4px;width:2px;background:#fff9}
+.centered .gap{order:1;color:#e3e7ed;font-weight:400}.centered .rate{order:2;text-align:right;min-width:4.6em}.centered .meter{order:3}
+.chartNote,.method,.rankUnits{font-size:14px;color:#cbd1dc}
+.method{margin-top:7px}.method summary{cursor:pointer;color:var(--blue);text-decoration:underline;text-underline-offset:3px;padding:7px 0}
+.method p{line-height:1.6;margin:4px 0}
+.insight .val{font-size:clamp(54px,6.1vw,94px)}
+.insight .unit{font-size:clamp(18px,1.75vw,26px);max-width:29ch;margin:6px auto 0;text-wrap:balance;line-height:1.3}
+.insight .desc{font-size:clamp(15px,1.25vw,19px);margin-top:17px}
+.rankUnits{margin-top:9px}
+@media(min-width:761px){.section:is(.board,.odds,.carry) .wrap{width:min(100%,1170px)}.section:is(.board,.odds,.carry) h2{margin-bottom:clamp(23px,5vh,65px)}}
+@media(max-width:1020px){.switcher button{font-size:12px}.compareRow{gap:7px 10px}.compareRow .player{font-size:15px}.compareRow .rate{font-size:18px}}
+@media(max-width:760px){
+.section:is(.board,.odds,.carry) h2{margin-bottom:18px}
+.filters{margin-bottom:10px;gap:9px}.filters select{padding:9px 6px;margin-top:3px}
+.compareRows{gap:12px;margin:17px 0 13px}.meter{height:6px}
+.compareRow .player img{width:24px;height:24px}.insight .val{font-size:42px}
+.insight .unit{font-size:18px}.insight .desc{margin-top:10px}
+.chartNote,.method,.rankUnits{font-size:13px}.method{margin-top:2px}
+.switcher button{font-size:13px}.odds .gap{font-size:14px}
+}
+@media(max-width:380px){.compareRow .player{gap:6px;font-size:14px}.compareRow .gap,.odds .gap{font-size:13px}.compareRow .rate{font-size:16px}.switcher button{font-size:11px}.compareRow{column-gap:7px}.filters{grid-template-columns:minmax(0,1fr) 101px}}
+@media(prefers-reduced-motion:reduce){.switcher button{transition:none}}
+
+.compareRow{width:100%;min-height:0;justify-content:flex-start;padding:0}
+.compareRow[aria-pressed=true] .player b{text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:5px}
+.compareRow[aria-pressed=true] .gap{color:var(--pink)}
+@media(max-width:760px){.compareRows{gap:10px;margin:12px 0}.section:is(.board,.odds,.carry) .split{gap:12px}.insight .chat{gap:8px;margin-top:12px}.insight .unit{margin-top:3px}.insight .desc{margin-top:8px}.compareRow .gap{font-size:14px}.compareRow .rate{font-size:16px}.section.board .insight .val{font-size:clamp(34px,10vw,42px)}}
+@media(max-width:360px){.compareRow .player img{display:none}.compareRow .gap{font-size:12px}.compareRow .rate{font-size:15px}.compareRow .player{font-size:13px}}
 </style></head><body>
 <header>
 <a href="#c1" class="brand" aria-label="Friends Wrapped home"><svg viewBox="0 0 40 40"><path d="M37 20a17 17 0 1 1-7-13.75M30 2v5h-5" stroke-width="2.6"/><path d="M22 10 12 24H27M22 17V30" stroke-width="2.4"/></svg><span>Friends<span class="long"> Wrapped</span><b> ’26</b></span></a>
@@ -601,7 +643,7 @@ add('The real top three','Twitch_55','All of us.','Open any one of our profiles.
 
 const replies=[
 [[1,'Sort by assists.'],[2,'Sort by pentas.'],[0,'Is there a sort by effort?']],
-[[1,'Blue and I are the only ones above 50%.'],[3,'Great. Queue together.'],[2,'We tried. Skip to chapter 20.']],
+[[1,'Blue and I are the only ones above 50%.'],[3,'Great. Queue together.'],[2,'We tried. Skip to chapter 22.']],
 [[1,'I won 655 games.'],[0,'How many did we win together?'],[1,'I was having a nice moment, John.']],
 [[1,'I can explain all 625.'],[3,'Nobody has that kind of time.'],[0,'You have 500 hours on League, Krit.']],
 [[3,'I played 500 hours and 21 minutes.'],[2,'What were the 21 minutes?'],[3,'Trying a different champ.']],
@@ -646,6 +688,160 @@ const replies=[
 ];
 const commentary=key=>replies[Object.keys(stats).indexOf(key)];
 
+// Season totals are counts. Rates use the relevant exposure before any rounding.
+const aramOnly=new Set(['Poros exploded','Snowballs hit','Anvils bought','Cappa Juices']);
+const fixed=new Set(['Games','Win rate','KDA','Champions played','Worst game spent dead','Peak damage','Mayhem win rate','Players met']);
+const modesFor=k=>fixed.has(k)?['total']:aramOnly.has(k)||k==='Minutes played'||k==='Days dead'?['game','total']:['game','minute','total'];
+const modeLabel=(k,m)=>m==='total'?(fixed.has(k)?'Season':'Total'):m==='minute'?'Per minute':aramOnly.has(k)?'Per ARAM':'Per game';
+const per=(key,mode)=>stats[key].map((v,i)=>{
+ const n=parseFloat(v);if(mode==='total')return n;
+ if(key==='Days dead')return n*1440/stats.Games[i];
+ return n/(mode==='minute'?stats['Minutes played'][i]:aramOnly.has(key)?stats['ARAM Mayhem games'][i]:stats.Games[i]);
+});
+const mean=ns=>ns.reduce((s,n)=>s+n,0)/ns.length;
+const pct=(n,d=1)=>n.toFixed(d).replace(/\.0$/,'')+'%';
+const signed=(n,unit='%')=>Math.abs(n)<1e-8?'0'+unit:(n>0?'+':'−')+(Math.abs(n)<.05?'<0.1':Math.abs(n).toFixed(1).replace(/\.0$/,''))+unit;
+const orderOf=values=>[0,1,2,3].sort((a,b)=>values[b]-values[a]);
+function formatRate(x){
+ const digits=x>0&&x<1?Math.max(3,1-Math.floor(Math.log10(x))):x>=100?1:2;
+ return x.toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+}
+const boardState={key:'Kills',mode:'game',ref:1,focus:2};
+let horizon=1,carryView=0;
+function compare(key,mode,ref,focus){
+ const values=per(key,mode),order=orderOf(values),base=values[ref],top=Number.isInteger(focus)&&focus!==ref?focus:order.find(i=>i!==ref);
+ const pp=String(stats[key][0]).endsWith('%');
+ const delta=i=>pp?values[i]-base:base?(values[i]/base-1)*100:null;
+ const display=values.map((n,i)=>mode==='total'?fmt(stats[key][i]):formatRate(n));
+ const diff=values.map((v,i)=>i===ref?'Base':delta(i)===null?(v===0?'Same':'—'):signed(delta(i),pp?' pp':'%'));
+ const unit=modeLabel(key,mode);
+ let scope=key==='Days dead'&&mode==='game'?'Minutes dead':key;
+ let label=scope+(mode==='total'?'':' '+unit.toLowerCase());
+ if(key==='Minutes played'&&mode==='game')label='Minutes per game';
+ const explanation=pp?'Gaps in percentage points.':base===0?'Relative gaps need a nonzero baseline.':'Tap a player to compare with '+nick[ref]+'.';
+ const summary=mode==='game'&&key==='Kills'&&ref===1&&top===2
+   ?'ColD played 72% more games (1,280 vs 744) for just 11.7% more kills (12,747 vs 11,408).'
+   :mode==='total'?nick[top]+' played '+fmt(stats.Games[top])+' games. '+nick[ref]+' played '+fmt(stats.Games[ref])+'.'
+   :[top,ref].map(i=>nick[i]+' recorded '+fmt(stats[key][i])+(key==='Days dead'?' days dead':'')+' in '+fmt(aramOnly.has(key)?stats['ARAM Mayhem games'][i]:mode==='minute'?stats['Minutes played'][i]:stats.Games[i])+(aramOnly.has(key)?' ARAMs':mode==='minute'?' minutes':' games')).join('. ')+'.';
+ let headline=delta(top)===null?display[top]:diff[top];
+ let sub=nick[top]+' vs '+nick[ref]+' · '+label;
+ if(delta(top)===null)sub=nick[top]+' · '+label;
+ return {key,mode,values,display,order,diff,headline,sub,label,summary,explanation,ref,focus:top};
+}
+const pentaRates=per('Pentakills','game');
+function pentaModel(n){
+ const values=pentaRates.map(lambda=>100*(-Math.expm1(-n*lambda)));
+ const order=orderOf(values),leader=order[0];
+ return {values,order,display:values.map(x=>pct(x,2)),diff:pentaRates.map((_,i)=>stats.Pentakills[i]+' in '+fmt(stats.Games[i])),headline:pct(values[leader],2),
+ sub:'Blue’s estimated chance of at least one pentakill in '+n+(n===1?' game':' games'),
+ label:'At least one penta in '+n+(n===1?' game':' games'),
+ summary:'Blue averaged a penta every 20 games. ColD averaged one every 98.'};
+}
+const components=[per('Damage dealt','minute'),per('Kills','minute'),stats.KDA.map(Number)];
+const rel=components.map(a=>a.map(v=>100*(v/mean(a)-1)));
+const carryLabels=['Carry score','Damage/min','Kills/min','KDA'];
+function carryModel(view){
+ const values=view?rel[view-1]:names.map((_,i)=>mean(rel.map(m=>m[i])));
+ const order=orderOf(values),leader=order[0];
+ const display=values.map(n=>signed(n)),diff=names.map((_,i)=>view?formatRate(components[view-1][i]):'');
+ const summary=[
+ 'Blue leads on damage and kills per minute. ColD takes the KDA crown with 3.35.',
+ 'Blue deals about 2,290 damage a minute. ColD deals 1,819. That’s 26% more damage in the same time.',
+ 'At their season pace, Blue gets 8.21 kills every ten minutes. ColD gets 5.35.',
+ 'ColD averages 3.35 kills plus assists per death. Blue comes second at 3.08.'
+ ][view];
+ return {values,order,display,diff,headline:display[leader],sub:nick[leader]+' vs the four-player average',label:carryLabels[view],summary};
+}
+function boardChat(model){
+ return model.key==='Kills'&&model.ref===1&&model.focus===2
+  ?[[1,'I still have more kills.'],[2,'You played 536 more games.'],[0,'Bro sent his timesheet as a highlight reel.']]
+  :commentary(model.key);
+}
+const chapterIndex=type=>chapters.findIndex(c=>c.type===type);
+chapters[chapterIndex('board')].title='The head-to-head';
+chapters.splice(chapterIndex('board')+1,0,
+ {type:'odds',title:'Who gets a penta?',bg:'Samira_35',chat:[[1,'I can get one too. Give me 98 games.'],[2,'We played 99 together.'],[1,'I meant without you.']]},
+ {type:'carry',title:'Who’s carrying?',bg:'Caitlyn_54',chat:[[2,'I carry the fights.'],[1,'I carry the KDA.'],[3,'I carry the wards.'],[0,'I’ll carry on.']]});
+const readBoard=()=>compare(boardState.key,boardState.mode,boardState.ref,boardState.focus);
+
+
+function tabs(group,options,current,label){
+ return '<div class="switcher" role="group" aria-label="'+label+'">'+options.map(([value,title])=>'<button type="button" data-'+group+'="'+value+'" aria-pressed="'+(value===current)+'">'+title+'</button>').join('')+'</div>';
+}
+const modeSwitch=(key,mode)=>modesFor(key).length===1?'':tabs('mode',modesFor(key).map(m=>[m,modeLabel(key,m)]),mode,'Choose a time scale');
+function compareRows(model,kind){
+ const {values,display,order,diff}=model,centered=kind==='carry',max=Math.max(...values.map(Math.abs),1e-10);
+ return '<div class="compareRows '+(centered?'centered':'')+'">'+order.map((i,rank)=>{
+ const width=Math.abs(values[i])/max*(centered?50:100);
+ const color=centered?(values[i]<0?'#ff8baf':'#6dcaff'):rank?'#69baff':'#ff3694';
+ const clickable=kind==='board'&&i!==model.ref;
+ const tag=clickable?'button':'div';
+ return '<'+tag+' class="compareRow" '+(clickable?'data-focus="'+i+'" aria-pressed="'+(i===model.focus)+'" ':'')+'style="--row:'+color+'">'+id(i)+'<span class="rate">'+display[i]+'</span>'+
+ (diff[i]?'<span class="gap">'+diff[i]+'</span>':'')+
+ '<span class="meter" aria-hidden="true"><i style="width:'+width+'%;'+(centered?(values[i]<0?'right:50%':'left:50%'):'left:0')+'"></i></span></'+tag+'>'
+ }).join('')+'</div>';
+}
+function comparePanel(c){
+ if(c.type==='board'){
+  const model=readBoard();
+  return '<div class="compareUI"><div class="filters"><label>Stat<select id="stat">'+Object.keys(stats).map(k=>'<option '+(k===model.key?'selected':'')+'>'+k+'</option>').join('')+'</select></label><label>Compare to<select id="base">'+nick.map((n,i)=>'<option value="'+i+'" '+(i===model.ref?'selected':'')+'>'+n+'</option>').join('')+'</select></label></div><div id="timeframe">'+modeSwitch(model.key,model.mode)+'</div><div class="values" aria-live="polite">'+plot(c,model)+'</div></div><div class="insight">'+insight(c,model)+'</div>';
+ }
+ const odds=c.type==='odds',model=odds?pentaModel(horizon):carryModel(carryView);
+ const options=odds?tabs('horizon',[1,5,10,20].map(n=>[n,n+(n===1?' game':' games')]),horizon,'Games in session'):tabs('component',carryLabels.map((s,i)=>[i,i===0?'Overall':s]),carryView,'Carry score breakdown');
+ return '<div class="compareUI">'+options+'<div class="values" aria-live="polite">'+plot(c,model)+'</div>'+method(c.type)+'</div><div class="insight">'+insight(c,model)+'</div>';
+}
+function method(kind){
+ const odds=kind==='odds';
+ const line=odds?'Estimated from season totals across all modes.':'Custom performance score, not a carry probability.';
+ const more=odds?'A game can contain several pentakills. YearIn.LoL gives counts, so the exact percentage of games with a penta is unknown. We estimate the chance of at least one with a Poisson model, using 1 − exp(−games × pentas per game). This assumes independent events at a steady rate.':'We compare damage per minute, kills per minute and KDA with the four-player average for each stat. The overall score averages those three percentage gaps equally. The season totals don’t tell us who carried each win.';
+ return '<details class="method"><summary>'+line+'</summary><p>'+more+' Roles and game modes vary by player.</p></details>'
+}
+function plot(c,model){
+ const note=c.type==='board'?model.explanation+(model.key==='Days dead'&&model.mode==='game'?' Values in minutes.':''):c.type==='odds'?'Right column shows pentas / games played.':'Center line = group average. '+(carryView?'Raw values in the middle.':'');
+ return compareRows(model,c.type)+'<div class="chartNote">'+note+'</div>';
+}
+function insight(c,model){
+ const chat=c.type==='board'?boardChat(model):c.chat;
+ return val(model.headline,model.sub)+desc(model.summary)+say(chat);
+}
+function refreshModel(type){
+ const section=$('.section.'+type),c=chapters[chapterIndex(type)];
+ const model=type==='board'?readBoard():type==='odds'?pentaModel(horizon):carryModel(carryView);
+ const focused=document.activeElement?.dataset.focus;
+ section.querySelector('.values').innerHTML=plot(c,model);
+ if(focused) section.querySelector('[data-focus="'+focused+'"]')?.focus({preventScroll:true});
+ section.querySelector('.insight').innerHTML=insight(c,model);
+ hydrate(section)
+}
+function connectComparisons(){
+ $('#stat').onchange=e=>{
+  boardState.key=e.target.value;
+  const modes=modesFor(boardState.key);
+  if(!modes.includes(boardState.mode)||modesFor(boardState.previous||'Kills').length===1)boardState.mode=modes[0];
+  boardState.previous=boardState.key;
+  $('#timeframe').innerHTML=modeSwitch(boardState.key,boardState.mode);
+  refreshModel('board');
+ };
+ $('#base').onchange=e=>{
+  const ref=+e.target.value;
+  if(boardState.focus===ref) boardState.focus=boardState.ref;
+  boardState.ref=ref;refreshModel('board')
+ };
+ $('.board .values').addEventListener('click',e=>{
+  const row=e.target.closest('[data-focus]');if(!row)return;
+  boardState.focus=+row.dataset.focus;refreshModel('board')
+ });
+ for(const [attr,type,assign] of [['mode','board',v=>boardState.mode=v],['horizon','odds',v=>horizon=+v],['component','carry',v=>carryView=+v]]){
+  $('.section.'+type).addEventListener('click',event=>{
+    const button=event.target.closest('button[data-'+attr+']');if(!button)return;
+    assign(button.dataset[attr]);
+    for(const option of button.parentElement.children)option.setAttribute('aria-pressed',String(option===button));
+    refreshModel(type)
+  });
+ }
+}
+
+
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const img=(key,cls='',alt='')=>'<img data-pic="'+key+'" class="'+cls+'" alt="'+alt+'">';
 const seal=i=>'<span class="seal">'+img(icons[i],'icon')+img(frames[i],'frame')+'</span>';
@@ -654,17 +850,18 @@ const say=chat=>'<div class="chat">'+chat.map(([i,line])=>'<p>'+img(icons[i])+'<
 const val=(v,unit='')=>'<div class="val">'+v+'</div>'+(unit?'<strong class="unit">'+unit+'</strong>':'');
 const desc=t=>'<p class="desc">'+t+'</p>';
 function ranking(key){
- const vals=stats[key],max=Math.max(...vals.map(parseFloat)),min=Math.min(...vals.map(parseFloat));
- return [0,1,2,3].sort((a,b)=>parseFloat(vals[b])-parseFloat(vals[a])).map(i=>'<div class="rankrow">'+id(i)+'<span class="track"><i style="--pct:'+100*parseFloat(vals[i])/max+'%"></i></span><b>'+fmt(vals[i])+'</b></div>').join('')
+ const {values,display,order}=compare(key,'game',1);
+ const max=Math.max(...values);
+ return order.map(i=>'<div class="rankrow">'+id(i)+'<span class="track"><i style="--pct:'+100*values[i]/max+'%"></i></span><b>'+display[i]+'</b></div>').join('')+'<p class="rankUnits">'+(key==='Days dead'?'Minutes dead per game, approximately.':key==='Snowballs hit'?'Hits per ARAM game.':'Average per game.')+'</p>'
 }
 function pair(j){const [a,b,n,w,l,r]=duos[j];return '<div class="couple">'+seal(a)+seal(b)+'</div>'+say([[a,l],[b,r]])}
-function roster(){return '<div class="roster">'+names.map((n,i)=>'<a href="#c'+(i+4)+'">'+seal(i)+'<b>'+n+'</b><small>#'+tags[i]+'</small></a>').join('')+'</div>'}
+function roster(){return '<div class="roster">'+names.map((n,i)=>'<a href="#c'+(i+chapterIndex('player')+1)+'">'+seal(i)+'<b>'+n+'</b><small>#'+tags[i]+'</small></a>').join('')+'</div>'}
 function plate(c){
  switch(c.type){
- case 'board':return '<div class="stack"><label for="stat">'+c.blurb+'</label><select id="stat">'+Object.keys(stats).map(k=>'<option>'+k+'</option>').join('')+'</select><div class="ranks" id="chart" aria-live="polite">'+ranking('Games')+'</div></div>'+say(c.chat);
+ case 'board':case 'odds':case 'carry':return comparePanel(c);
  case 'player':return '<div class="bio">'+seal(c.i)+'<h3>'+names[c.i]+'<small>#'+tags[c.i]+'</small></h3><div class="mini">'+stats.Games[c.i].toLocaleString('en-US')+' games &nbsp; · &nbsp; '+stats['Win rate'][c.i]+' wins &nbsp; · &nbsp; '+stats.KDA[c.i]+' KDA</div><div class="loadout"><span>'+img(c.champ.replace(' ','')+'_0')+c.champ+' × '+c.games+'</span><span>'+img(c.spell)+c.key+' × '+c.count+'</span></div></div><div>'+val(c.lead,c.unit)+desc(c.blurb)+say(c.chat)+'</div>';
  case 'score':return '<div class="orb">'+val(c.lead,'combined win rate')+'<div class="scoreline"><b>2,103 wins</b><b>2,102 losses</b></div></div><div>'+desc(c.blurb)+say(c.chat)+'</div>';
- case 'rank':return '<div class="feature">'+img(c.item,'item')+val(c.lead)+desc(c.blurb)+'</div><div><h3>'+c.metric+'</h3><div class="ranks">'+ranking(c.metric)+'</div>'+say(c.chat)+'</div>';
+ case 'rank':return '<div class="feature">'+img(c.item,'item')+val(c.lead)+desc(c.blurb)+'</div><div><h3>'+(c.metric==='Days dead'?'Time spent dead':c.metric)+'</h3><div class="ranks">'+ranking(c.metric)+'</div>'+say(c.chat)+'</div>';
  case 'theft':return '<div>'+val(c.lead)+desc(c.blurb)+'<div class="thefts">'+[[0,2,2],[0,2,3],[3,1,0],[2,1,3]].map(([a,n,b])=>'<div>'+id(a)+'<span>took <b>'+n+'</b> from</span>'+id(b)+'</div>').join('')+'</div></div><div><div class="loot">'+['Samira_0','Twitch_0','Corki_0','MasterYi_0'].map((k,i)=>'<div>'+img(k)+'<b>'+[9,5,4,4][i]+'</b><small>'+['John','Krit','Blue','Blue'][i]+'</small></div>').join('')+'</div>'+desc('John got nine pentas on Samira. Blue got eight with Corki and Master Yi combined.')+say(c.chat)+'</div>';
  case 'multi':return '<div>'+seal(2)+val('37 pentas')+desc(c.blurb)+'</div><div><div class="multi">'+['Double kills','Triple kills','Quadrakills','Pentakills'].map(k=>'<div><strong>'+fmt(stats[k][2])+'</strong>'+k+'</div>').join('')+'</div>'+say(c.chat)+'</div>';
  case 'quiz':return '<div>'+(c.item?img(c.item,'item'):'')+val(c.lead)+desc(c.blurb)+'<div class="choices">'+names.map((n,i)=>'<button data-answer="'+i+'">'+id(i)+'</button>').join('')+'</div></div><div><div class="answer" aria-live="polite">Lock in your guess.</div>'+say(c.chat)+'</div>';
@@ -685,7 +882,7 @@ $('#sources').innerHTML=names.map((n,i)=>'<a href="https://yearin.lol/profile/'+
 const src=key=>getComputedStyle(document.documentElement).getPropertyValue('--pic-'+key).trim().slice(5,-2);
 function hydrate(parent){for(const el of parent.querySelectorAll('[data-pic]'))el.src=src(el.dataset.pic)}
 hydrate(document);
-$('#stat').onchange=e=>{$('#chart').innerHTML=ranking(e.target.value);hydrate($('#chart'));$('.board .chat').outerHTML=say(commentary(e.target.value));hydrate($('.board .chat'))};
+connectComparisons();
 for(const b of $$('[data-answer]'))b.onclick=()=>{
  const root=b.closest('section'),c=chapters[+root.id.slice(1)-1],guess=+b.dataset.answer;
  for(const btn of root.querySelectorAll('[data-answer]')){btn.classList.toggle('yes',+btn.dataset.answer===c.answer);btn.classList.toggle('no',btn===b&&guess!==c.answer)}
@@ -704,6 +901,7 @@ function update(){
  $('#save').hidden=false;
  $$('#links a').forEach((a,i)=>i===index?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
 }
+if(/^#c[0-9]+$/.test(location.hash))go(+location.hash.slice(2)-1,false);
 update();addEventListener('scroll',()=>{if(!waiting){waiting=true;requestAnimationFrame(update)}},{passive:true});addEventListener('resize',update);
 function go(i,smooth){list[Math.max(0,Math.min(list.length-1,i))].scrollIntoView({behavior:smooth&&!reduced.matches?'smooth':'instant'})}
 $('#previous').onclick=e=>go(current-1,e.detail);$('#following').onclick=e=>go(current+1,e.detail);
@@ -714,7 +912,7 @@ document.addEventListener('keydown',e=>{if($('dialog[open]')||e.target.matches('
  const key={ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:list.length-1}[e.key];if(key!==undefined){e.preventDefault();go(key,false)}});
 
 
-function shareCard(c,j,board='Games',duo=5){
+function shareCard(c,j,board='Kills',duo=5,mode=modesFor(board)[0],ref=1,focus){
  const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;
  const g=canvas.getContext('2d'),pink='#ff449d',blue='#78c3ff',white='#ffffff',soft='#dde0ec';
  const text=(line,x,y,size,color=white,bold=700,align='center',limit=958)=>{
@@ -749,19 +947,33 @@ function shareCard(c,j,board='Games',duo=5){
   avatar(c.i,540,366,268);text(names[c.i],540,534,48);text(c.lead+' '+c.unit,540,630,65,pink,900);
   text(lines[0]+'     /     '+lines[1],540,706,34,blue);
   block(desc,540,787)
- }else if(c.type==='board'){
-   chat=commentary(board);const scores=stats[board],order=[0,1,2,3].sort((a,b)=>parseFloat(scores[b])-parseFloat(scores[a]));
-   text(board,540,346,75,pink,900);
-   const max=parseFloat(scores[order[0]]);
-   for(const [rank,i] of order.entries()){
-     const y=493+125*rank,accent=rank===0?pink:blue;
-     avatar(i,117,y,133);text(names[i],212,y-2,39,white,700,'left',410);text(fmt(scores[i]),1005,y-2,42,accent,900,'right',377);
-     g.fillStyle='#414550';g.fillRect(212,y+25,793,11);g.fillStyle=accent;g.fillRect(212,y+25,793*parseFloat(scores[i])/max,11);
+ }else if(['board','odds','carry'].includes(c.type)){
+   const boardPage=c.type==='board',carry=c.type==='carry';
+   const model=boardPage?compare(board,mode,ref,focus):carry?carryModel(carryView):pentaModel(horizon);
+   if(boardPage)chat=boardChat(model);
+   const max=Math.max(...model.values.map(Math.abs),1e-10);
+   text(model.label,540,313,62,pink,900);
+   const note=boardPage?names[model.focus]+' vs '+names[ref]+'   '+model.diff[model.focus]:carry?'Difference from group average · Custom score, not odds':'Estimated chance · Season pentas / games on the right';
+   text(note,540,381,33,soft);
+   for(const [rank,i] of model.order.entries()){
+     const y=476+120*rank,value=model.values[i],accent=carry?(value<0?pink:blue):rank===0?pink:blue;
+     avatar(i,117,y,133);text(names[i],212,y-2,39,white,700,'left',326);
+     const secondary=model.diff[i];
+     text(model.display[i],secondary?795:1005,y-2,40,accent,900,'right',secondary?245:410);
+     if(secondary)text(secondary,1005,y-2,33,white,700,'right',195);
+     g.fillStyle='#414550';g.fillRect(212,y+25,793,11);
+     if(carry){g.fillStyle=white;g.fillRect(607,y+19,3,23)}
+     g.fillStyle=accent;g.fillRect(carry?608:212,y+25,(carry?396:793)*value/max,11);
    }
+   if(carry)text(carryView?'Percentages compare each player with the group mean.':'Equal weights for damage/min, kills/min and KDA.',540,938,28,soft);
+   if(c.type==='odds')text('Poisson estimate using each player’s 2026 penta rate.',540,938,28,soft);
  }else{
    if(c.metric){
     let metric=c.metric||board;
-    lines=stats[metric].map((n,i)=>names[i]+'    '+fmt(n));if(c.metric==='Snowballs hit')desc='Snowballs hit per player below. '+desc;else if(c.metric==='Days dead')desc='John spent 47.48% of one match watching the survivors. Here’s how many days each of us spent dead.';
+    const rates=compare(metric,'game',1);
+    const unit=metric==='Days dead'?' min dead / game':metric==='Snowballs hit'?' hits / ARAM':' / game';
+    lines=rates.order.map(i=>names[i]+'    '+rates.display[i]+unit);
+    if(metric==='Snowballs hit')desc='Snowballs hit per ARAM. '+desc;
    }
    if(c.type==='duo'){
      const [a,b,n,w,l,r]=duos[duo];chat=[[a,l],[b,r]];desc=names[a]+' and '+names[b]+' won '+w+' of their '+n+' games together.';
@@ -785,7 +997,7 @@ if(typeof window!=='undefined'){
   try{
    await document.fonts.ready;
    await Promise.all([c.bg,...icons,...frames].map(async k=>{if(cache.has(k))return;const im=new Image();im.src=src(k);await im.decode();cache.set(k,im)}));
-   const pic=shareCard(c,j,$('#stat').value,+$('.duolist [aria-pressed=true]').dataset.pair);
+   const pic=shareCard(c,j,boardState.key,+$('.duolist [aria-pressed=true]').dataset.pair,boardState.mode,boardState.ref,boardState.focus);
    const link=$('#download'),popup=$('#cardPreview');
    const blob=await new Promise(resolve=>pic.toBlob(resolve,'image/png'));
    const url=URL.createObjectURL(blob);
